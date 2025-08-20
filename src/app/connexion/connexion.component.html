@@ -1,0 +1,31 @@
+<div class="parent">
+<div class="header">
+    <img class="image"  src="Square Logo With Bold Black AW Over Gradient Background.png">
+</div>
+<div class="main">
+    <div class="textee">
+    <h1 class="bien">Bienvenu</h1>
+    <p class="p1">Optimisier la gestion  de vos transactions </p>
+        <p class="p2">cheques en toute confiance</p>
+</div>
+<div class="formu">
+    <form  class="form"  [formGroup]="myform" (ngSubmit)="connexion()"> 
+   
+        <label for="nom">Id</label>
+        <br>
+        <input type="text" formControlName="Id" placeholder="Id" required>
+        <div class="alert alert-danger" *ngIf="myform.get('Id')?.touched && myform.get('Id')?.hasError('required')">
+            L'Id est obligatoire
+          </div>        <br>
+
+          <label for="nom">Mot de passe </label>        <br>
+        <input type="text" formControlName="Mdp" placeholder="Mot de passe" required><br>
+        <div class="alert alert-danger" *ngIf="myform.get('Mdp')?.touched && myform.get('Mdp')?.hasError('required')">
+            le mot de passe est obligatoire
+          </div><br>
+          <button type="submit">Connexion</button>
+        </form>
+</div>
+</div>
+<div class="footer">item3</div>
+</div>

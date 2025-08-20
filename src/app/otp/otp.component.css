@@ -1,0 +1,89 @@
+body {
+    font-family: 'Roboto', sans-serif;
+    background: linear-gradient(145deg, #dbeafe, #eff6ff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+  }
+  
+  .otp-container {
+    background-color: white;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    animation: fadeIn 0.8s ease-in-out;
+    max-width: 400px;
+    width: 90%;
+  }
+  
+  .otp-container h2 {
+    margin-bottom: 10px;
+    color: #111827;
+  }
+  
+  .otp-container p {
+    margin-bottom: 20px;
+    color: #4b5563;
+    font-size: 14px;
+  }
+  
+  .otp-inputs {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+  
+  .otp-inputs input {
+    width: 45px;
+    height: 50px;
+    font-size: 24px;
+    text-align: center;
+    border: 2px solid #cbd5e1;
+    border-radius: 8px;
+    transition: all 0.2s;
+  }
+  
+  .otp-inputs input:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 5px rgba(59, 130, 246, 0.5);
+  }
+  
+  button {
+    background-color: #3b82f6;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+  
+  button:hover {
+    background-color: #2563eb;
+  }
+  
+  .resend {
+    font-size: 13px;
+    color: #6b7280;
+    margin-top: 15px;
+  }
+  
+  .resend a {
+    color: #3b82f6;
+    text-decoration: none;
+  }
+  
+  .resend a:hover {
+    text-decoration: underline;
+  }
+  
+  @keyframes fadeIn {
+    0% { opacity: 0; transform: scale(0.95); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  

@@ -1,0 +1,18 @@
+<div class="cheque-container">
+  <h3 class="cheque-title">Chèques du Carnet #{{ idCarnet }}</h3>
+
+  <div *ngFor="let cheque of cheques" class="cheque-card">
+    <div class="cheque-content">
+      <img [src]="getQrCodeUrl(cheque.numero)" 
+           alt="QR Code du chèque {{ cheque.numero }}" 
+           class="qr-code">
+      <div class="cheque-info">
+        <p class="cheque-number">N°: {{ cheque.numero }}</p>
+        <p class="cheque-date">Date: {{ cheque.dateEmission | date }}</p>
+                <p class="cheque-number">N°: {{ cheque.etat}}</p>
+
+        
+      </div>
+    </div>
+  </div>
+</div>

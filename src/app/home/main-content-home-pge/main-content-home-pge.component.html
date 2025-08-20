@@ -1,0 +1,75 @@
+<div class="container">
+
+  <!-- Première ligne avec Dernière demande et Informations importantes -->
+  <div class="top-row">
+    <!-- Section Dernière demande -->
+    <div class="last-request">
+      <h2><i class="fa fa-envelope-open-text"></i> Dernière demande</h2>
+      <div *ngIf="demandecarnet; else noRequest">
+        <p><i class="fa fa-calendar-alt"></i> <strong>Date :</strong> {{ demandecarnet.dateDemande | date:'yyyy-MM-dd' }}</p>
+        <p><i class="fa fa-info-circle"></i> <strong>Statut :</strong> {{ demandecarnet.statut }}</p>
+        <div class="request-details">
+          <h3><i class="fa fa-file-alt"></i> Détails du client</h3>
+          <p><i class="fa fa-user"></i> <strong>Nom :</strong> {{leclient.nom}}</p>
+          <p><i class="fa fa-user"></i> <strong>Prénom :</strong> {{leclient.prenom}}</p>
+        </div>
+      </div>
+      <ng-template #noRequest>
+        <div class="no-request-content">
+          <p><i class="fa fa-exclamation-circle"></i> Aucune demande trouvée</p>
+          <button class="new-request-button" routerLink="/DemandeCarnetCheque">
+            <i class="fa fa-plus-circle"></i> Faire une nouvelle demande
+          </button>
+        </div>
+      </ng-template>
+    </div>
+
+    <!-- Section Informations importantes -->
+    <div class="additional-info">
+      <h2><i class="fa fa-info-circle"></i> Informations importantes</h2>
+      <div class="info-cards">
+        <div class="info-card">
+          <i class="fa fa-store"></i>
+          <h3>Retrait en agence</h3>
+          <p>Présentez-vous en agence pour validation dans un délai maximum de 8 jours ouvrés.</p>
+        </div>
+        <div class="info-card">
+          <i class="fa fa-phone-alt"></i>
+          <h3>Assistance</h3>
+          <p>Service client disponible au 71 012 000 pour toute question.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section Scanner (pleine largeur en dessous) -->
+  <div class="scan-section">
+    <h2><i class="fa fa-qrcode"></i> Scanner un chèque</h2>
+    <p>Utilisez la caméra pour scanner un chèque et accéder à ses détails.</p>
+    
+    <div class="scan-guide">
+      <h3><i class="fa fa-lightbulb"></i> Comment scanner correctement ?</h3>
+      <ul>
+        <li><i class="fa fa-check"></i> Placez le chèque sur une surface plane et bien éclairée</li>
+        <li><i class="fa fa-check"></i> Assurez-vous que tous les coins sont visibles</li>
+        <li><i class="fa fa-check"></i> Maintenez votre appareil stable pendant le scan</li>
+        <li><i class="fa fa-check"></i> Évitez les reflets sur le chèque</li>
+      </ul>
+    </div>
+    <button class="scan-button">
+      <a routerLink="/scanne" class="scan-link">
+        <i class="fa fa-camera"></i> Lancer le scan
+      </a>
+    </button>
+  </div>
+
+
+
+
+
+
+
+
+
+
+</div>

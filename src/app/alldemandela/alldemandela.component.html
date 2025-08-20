@@ -1,0 +1,35 @@
+<div class="demandes-container">
+  <h2>Liste des demandes de carnet de chèques</h2>
+{{ client.nom  | uppercase }}
+{{ client.prenom  | uppercase }}
+
+  <div *ngIf="isLoading" class="loading-message">
+    <span class="loading-spinner"></span> Chargement des demandes...
+  </div>
+  
+  <div *ngIf="errorMsg" class="error-msg">{{ errorMsg }}</div>
+
+  <table *ngIf="!isLoading && demandes.length > 0" class="demandes-table">
+    <thead>
+      <tr>
+        <th>ID Demande</th>
+        <th>Date de demande</th>
+        <th>Statut</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let demande of demandes">
+        <td>{{ demande.idDemande }}</td>
+        <td>{{ demande.dateDemande | date:'dd/MM/yyyy' }}</td>
+        <td [class]="'status-' + demande.statut.toLowerCase()">
+          {{ demande.statut }}
+        </td>
+        
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="!isLoading && demandes.length === 0" class="no-requests">
+    Aucune demande disponible.
+  </div>
+</div>

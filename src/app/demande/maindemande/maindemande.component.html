@@ -1,0 +1,254 @@
+<div class="parent">
+  <div class="demande-card" *ngIf="messageAffiche">
+    <div class="card-header">
+      <div class="icon-wrapper">
+        <i class="icon-cheque fas fa-file-invoice-dollar"></i>
+        <div class="pulse-effect"></div>
+      </div>
+      <h3>Votre carnet de chèques disponible immédiatement</h3>
+      <p class="header-subtext">Service express - Traitement en temps réel</p>
+    </div>
+    
+    <div class="card-body">
+      <div class="service-highlight">
+        <div class="highlight-item">
+          <i class="fas fa-bolt"></i>
+          <span>Réponse <strong>immédiate</strong></span>
+        </div>
+        <div class="highlight-item">
+          <i class="fas fa-shield-alt"></i>
+          <span>Transaction 100% sécurisée</span>
+        </div>
+      </div>
+      
+      <div class="process-steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <p>Cliquez sur "Demander"</p>
+        </div>
+        <div class="step-arrow"><i class="fas fa-chevron-right"></i></div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <p>Recevez votre offre personnalisée</p>
+        </div>
+        <div class="step-arrow"><i class="fas fa-chevron-right"></i></div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <p>Validez en 1 clic</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="card-footer">
+      <button type="submit" class="btn-express" (click)="faireDemande()">
+        <i class="fas fa-paper-plane"></i> Demander mon carnet
+        <div class="btn-hover-effect"></div>
+      </button>
+      
+      <div class="guarantee-badge">
+        <i class="fas fa-check-circle"></i>
+        <span>Service garanti ou remboursé</span>
+      </div>
+    </div>
+  </div>
+  <div class="offer-acceptance-container" *ngIf="messageAcceptation">
+    <div class="offer-card">
+      <!-- En-tête avec icône animée -->
+      <div class="offer-header">
+        <div class="offer-icon">
+          <i class="fas fa-file-invoice-dollar pulse"></i>
+          <div class="circle-animation"></div>
+        </div>
+        <h2>Offre Spéciale</h2>
+        <p class="offer-subtitle">Votre demande a été pré-approuvée</p>
+      </div>
+  
+      <!-- Détails de l'offre -->
+      <div class="offer-details">
+        <div class="detail-item">
+          <div class="detail-icon">
+            <i class="fas fa-sticky-note"></i>
+          </div>
+          <div class="detail-text">
+            <span class="detail-label">Nombre de chèques</span>
+            <span class="detail-value">{{ offre.nombreCheques }}</span>
+          </div>
+        </div>
+  
+        <div class="detail-item">
+          <div class="detail-icon">
+            <i class="fas fa-money-bill-wave"></i>
+          </div>
+          <div class="detail-text">
+            <span class="detail-label">Plafond par feuille</span>
+            <span class="detail-value">{{ offre.plafondParFeuille }} TND</span>
+          </div>
+        </div>
+  
+        <div class="detail-item">
+          <div class="detail-icon">
+            <i class="fas fa-coins"></i>
+          </div>
+          <div class="detail-text">
+            <span class="detail-label">Plafond total</span>
+            <span class="detail-value">{{ offre.plafondTotal }} TND</span>
+          </div>
+        </div>
+  
+        <div class="detail-item">
+          <div class="detail-icon">
+            <i class="fas fa-calendar-alt"></i>
+          </div>
+          <div class="detail-text">
+            <span class="detail-label">Durée de validité</span>
+            <span class="detail-value">{{ offre.dureeValiditeMois }} mois</span>
+          </div>
+        </div>
+      </div>
+  
+      <!-- Message d'acceptation -->
+      <div class="offer-message">
+        <i class="fas fa-check-circle"></i>
+        <p>{{ messageAcceptation }}</p>
+      </div>
+  
+      <!-- Actions -->
+      <div class="offer-actions">
+        <button class="accept-btn" (click)="valideDemande()">
+          <i class="fas fa-check"></i> Valider cette offre
+        </button>
+        
+        <a href="/DemandeDerogation" class="derogation-link">
+          <i class="fas fa-file-signature"></i> Demander une dérogation
+        </a>
+      </div>
+    </div>
+  </div>
+  <div *ngIf="critere && !messageAcceptation && !messageRefuse && !validationMessage && !DemandeinferieurMois && !DemandeDerogationAffiche" class="table-container">
+     <div class="criteredocumentation"><h3>Critères d'éligibilité 
+    </h3> </div>
+    <p class="documentation-link">
+    </p>
+    <table class="criteres-table">
+      <thead>
+        <tr>
+          <th>CNP</th>
+          <th>Classement</th>
+          <th>Gel judiciaire</th>
+          <th>Opposition</th>
+          <th>Préavis régularisés</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>{{ critere.cnp }}</td>
+          <td>{{ critere.classement }}</td>
+          <td>{{ critere.gelJudiciaire ? 'Oui' : 'Non' }}</td>
+          <td>{{ critere.oppositionFicheClientCompte ? 'Oui' : 'Non' }}</td>
+          <td>{{ critere.preavisRegularises }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="bank-refusal-card" *ngIf="messageRefuse">
+    <div class="bank-refusal-card__header">
+      <svg class="bank-refusal-card__icon" viewBox="0 0 24 24">
+        <path fill="#C62828" d="M12,2C6.47,2,2,6.47,2,12s4.47,10,10,10s10-4.47,10-10S17.53,2,12,2z M17,15.59L15.59,17L12,13.41L8.41,17L7,15.59L10.59,12L7,8.41L8.41,7L12,10.59L15.59,7L17,8.41L13.41,12L17,15.59z"/>
+      </svg>
+      <h3 class="bank-refusal-card__title">Refus de demande</h3>
+    </div>
+    
+    <div class="bank-refusal-card__body">
+      <p class="bank-refusal-card__message">{{ messageRefuse }}</p>
+      
+      <div class="bank-refusal-card__actions">
+        <a class="bank-refusal-card__cta" routerLink="/DemandeDerogation">
+          <span>Demander une dérogation</span>
+          <svg class="bank-refusal-card__cta-icon" viewBox="0 0 24 24">
+            <path fill="currentColor" d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z"/>
+          </svg>
+        </a>
+        
+        <button class="bank-refusal-card__secondary-btn">
+          <svg viewBox="0 0 24 24" width="18" height="18">
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="validation-container" *ngIf="validationMessage">
+    <div class="validation-card">
+      <div class="validation-header">
+        <div class="icon-circle">
+          <i class="fas fa-check-circle"></i>
+        </div>
+        <h2>Félicitations !</h2>
+        <p class="subtitle">Votre demande de carnet de chèques a été traitée avec succès</p>
+      </div>
+      
+      <div class="validation-body">
+        <p class="success-message">{{ validationMessage }}</p>
+        
+        <div class="offre-details" *ngIf="offreValidee">
+          <div class="detail-card">
+            <div class="detail-icon">
+              <i class="fas fa-sticky-note"></i>
+            </div>
+            <div class="detail-content">
+              <span class="detail-label">Nombre de chèques</span>
+              <span class="detail-value">{{ offre.nombreCheques }}</span>
+            </div>
+          </div>
+          
+          <div class="detail-card">
+            <div class="detail-icon">
+              <i class="fas fa-money-bill-wave"></i>
+            </div>
+            <div class="detail-content">
+              <span class="detail-label">Plafond par feuille</span>
+              <span class="detail-value">{{ offre.plafondParFeuille }} TND</span>
+            </div>
+          </div>
+          
+          <div class="detail-card">
+            <div class="detail-icon">
+              <i class="fas fa-coins"></i>
+            </div>
+            <div class="detail-content">
+              <span class="detail-label">Plafond total</span>
+              <span class="detail-value">{{ offre.plafondTotal }} TND</span>
+            </div>
+          </div>
+          
+          <div class="detail-card">
+            <div class="detail-icon">
+              <i class="fas fa-calendar-check"></i>
+            </div>
+            <div class="detail-content">
+              <span class="detail-label">Durée de validité</span>
+              <span class="detail-value">{{ offre.dureeValiditeMois }} mois</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="validation-footer">
+        <p class="delivery-info">
+          <i class="fas fa-truck"></i> Votre carnet sera disponible dans votre agence dans les 48 heures
+        </p>
+     
+      </div>
+    </div>
+  </div>
+  <div *ngIf="DemandeinferieurMois" class="alert-demande"> 
+    {{ DemandeinferieurMois }}
+  </div>
+  <div *ngIf="DemandeDerogationAffiche" class="demande-derogation-info">
+    <p>Vous avez déjà effectué une demande de dérogation. Veuillez attendre la réponse de votre agence.</p>
+  </div>
+<!-- ✅ Affichage des critères d'éligibilité -->
+
+
+
+</div>

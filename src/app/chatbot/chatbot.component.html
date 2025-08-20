@@ -1,0 +1,25 @@
+<div class="chat-container">
+  <div class="messages">
+    <div *ngFor="let msg of messages" [class]="msg.from + '-message'">
+      <div class="message-content">
+        <strong>{{ msg.from === 'user' ? 'Vous' : 'Assistant' }} :</strong>
+        <p>{{ msg.text }}</p>
+      </div>
+    </div>
+    <div *ngIf="isLoading" class="loading-indicator">
+      <div class="spinner"></div>
+    </div>
+  </div>
+
+  <div class="input-area">
+    <input 
+      [(ngModel)]="userInput" 
+      (keyup.enter)="send()"
+      placeholder="Posez votre question sur les chèques..." 
+      [disabled]="isLoading"
+    />
+    <button (click)="send()" [disabled]="!userInput.trim() || isLoading">
+      {{ isLoading ? 'Envoi...' : 'Envoyer' }}
+    </button>
+  </div>
+</div>

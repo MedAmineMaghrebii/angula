@@ -1,0 +1,141 @@
+<div class="cheque-book-creation">
+  <!-- En-tête -->
+  <div class="creation-header">
+    <div class="header-icon">
+      <i class="fas fa-file-invoice-dollar"></i>
+    </div>
+    <h2>Création d'un Carnet de Chèques</h2>
+    <p class="subtitle">Configurez les paramètres du nouveau carnet</p>
+  </div>
+
+  <!-- Formulaire -->
+  <form [formGroup]="carnetChequeForm" class="creation-form">
+    
+    <!-- Champ Nombre de pages -->
+    <div class="form-field" [class.invalid]="carnetChequeForm.get('NombresPage')?.invalid && carnetChequeForm.get('NombresPage')?.touched">
+      <label for="nombresPage">
+        <i class="fas fa-file-alt"></i> Nombre de pages
+      </label>
+      <div class="input-container">
+        <input
+          id="nombresPage"
+          type="number"
+          formControlName="NombresPage"
+          placeholder="Entre 15 et 25 pages"
+        />
+        <i class="fas fa-hashtag input-icon"></i>
+      </div>
+      <div class="error-messages">
+        <div class="error-message" *ngIf="carnetChequeForm.get('NombresPage')?.touched && carnetChequeForm.get('NombresPage')?.errors?.['required']">
+          <i class="fas fa-exclamation-circle"></i> Ce champ est requis
+        </div>
+        <div class="error-message" *ngIf="carnetChequeForm.get('NombresPage')?.errors?.['min']">
+          <i class="fas fa-exclamation-circle"></i> Minimum 15 pages
+        </div>
+        <div class="error-message" *ngIf="carnetChequeForm.get('NombresPage')?.errors?.['max']">
+          <i class="fas fa-exclamation-circle"></i> Maximum 25 pages
+        </div>
+      </div>
+    </div>
+    
+    <!-- Champ Plafond par chèque -->
+    <div class="form-field" [class.invalid]="carnetChequeForm.get('PlafondParCheque')?.invalid && carnetChequeForm.get('PlafondParCheque')?.touched">
+      <label for="plafondParCheque">
+        <i class="fas fa-money-bill-wave"></i> Plafond par chèque
+      </label>
+      <div class="input-container">
+        <input
+          id="plafondParCheque"
+          type="number"
+          formControlName="PlafondParCheque"
+          placeholder="Entre 700 et 1200 TND"
+        />
+        <i class="fas fa-dinar-sign input-icon"></i>
+      </div>
+      <div class="error-messages">
+        <div class="error-message" *ngIf="carnetChequeForm.get('PlafondParCheque')?.touched && carnetChequeForm.get('PlafondParCheque')?.errors?.['required']">
+          <i class="fas fa-exclamation-circle"></i> Ce champ est requis
+        </div>
+        <div class="error-message" *ngIf="carnetChequeForm.get('PlafondParCheque')?.errors?.['min']">
+          <i class="fas fa-exclamation-circle"></i> Minimum 700 TND
+        </div>
+        <div class="error-message" *ngIf="carnetChequeForm.get('PlafondParCheque')?.errors?.['max']">
+          <i class="fas fa-exclamation-circle"></i> Maximum 1200 TND
+        </div>
+      </div>
+    </div>
+
+    <!-- Section Critères d'éligibilité -->
+    <div class="eligibility-section" *ngIf="critereEligibilite">
+      <h3><i class="fas fa-clipboard-check"></i> Critères d'Éligibilité</h3>
+      
+      <div class="criteria-list">
+        <div class="criterion-item">
+          <span class="criterion-name">Chèques en circulation:</span>
+          <span class="criterion-value">{{ critereEligibilite.chequesEnCirculation }}</span>
+        </div>
+        
+        <div class="criterion-item">
+          <span class="criterion-name">Classement:</span>
+          <span class="criterion-value">{{ critereEligibilite.classement }}</span>
+        </div>
+        
+        
+        
+        <div class="criterion-item">
+          <span class="criterion-name">Gel Judiciaire:</span>
+          <span class="criterion-value">{{ critereEligibilite.gelJudiciaire ? 'Oui' : 'Non' }}</span>
+        </div>
+        
+        <div class="criterion-item">
+          <span class="criterion-name">Opposition:</span>
+          <span class="criterion-value">{{ critereEligibilite.oppositionFicheClientCompte ? 'Oui' : 'Non' }}</span>
+        </div>
+        
+        <div class="criterion-item">
+          <span class="criterion-name">Préavis régularisés:</span>
+          <span class="criterion-value">{{ critereEligibilite.preavisRegularises }}</span>
+        </div>
+      </div>
+    </div>
+    <div class="demande-details" *ngIf="demandederogation">
+  <h3><i class="fas fa-info-circle"></i> Détails de la Demande</h3>
+  
+  <div class="demande-item">
+    <span class="item-label">Raison:</span>
+    <span class="item-value">{{ demandederogation.raison }}</span>
+  </div>
+
+  <div class="demande-item">
+    <span class="item-label">Statut:</span>
+    <span class="item-value">{{ demandederogation.statutDerogation }}</span>
+  </div>
+
+  <div class="demande-item">
+    <span class="item-label">Date de création:</span>
+    <span class="item-value">{{ demandederogation.datecreation | date:'dd/MM/yyyy' }}</span>
+  </div>
+
+  <div class="demande-item">
+    <span class="item-label">Client:</span>
+    <span class="item-value">{{ demandederogation.client?.nom }} {{ demandederogation.client?.prenom }}</span>
+  </div>
+</div>
+
+    <!-- Boutons d'action -->
+    <div class="action-buttons">
+      <button type="button" 
+              class="validate-btn"
+              [disabled]="!carnetChequeForm.valid"
+              (click)="valide()">
+        <i class="fas fa-check"></i> Valider le carnet
+      </button>
+      
+      <button type="button" 
+              class="reject-btn"
+              (click)="refuse()">
+        <i class="fas fa-times"></i> Refuser la demande
+      </button>
+    </div>
+  </form>
+</div>

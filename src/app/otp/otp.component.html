@@ -1,0 +1,68 @@
+<div class="otp-container">
+  <h2>🔐 Vérification de Sécurité</h2>
+  <p>Veuillez entrer le code OTP envoyé à votre adresse e-mail.</p>
+
+  <form (ngSubmit)="validateOtp()">
+    <div class="otp-inputs">
+      <input 
+        type="text" 
+        maxlength="1" 
+        [(ngModel)]="otpInputs[0]" 
+        (input)="onOtpInput(0, $event)" 
+        id="otp-input-0" 
+        name="otp1" 
+        #otp1
+      />
+      <input 
+        type="text" 
+        maxlength="1" 
+        [(ngModel)]="otpInputs[1]" 
+        (input)="onOtpInput(1, $event)" 
+        id="otp-input-1" 
+        name="otp2" 
+        #otp2
+      />
+      <input 
+        type="text" 
+        maxlength="1" 
+        [(ngModel)]="otpInputs[2]" 
+        (input)="onOtpInput(2, $event)" 
+        id="otp-input-2" 
+        name="otp3" 
+        #otp3
+      />
+      <input 
+        type="text" 
+        maxlength="1" 
+        [(ngModel)]="otpInputs[3]" 
+        (input)="onOtpInput(3, $event)" 
+        id="otp-input-3" 
+        name="otp4" 
+        #otp4
+      />
+      <input 
+        type="text" 
+        maxlength="1" 
+        [(ngModel)]="otpInputs[4]" 
+        (input)="onOtpInput(4, $event)" 
+        id="otp-input-4" 
+        name="otp5" 
+        #otp5
+      />
+      <input 
+        type="text" 
+        maxlength="1" 
+        [(ngModel)]="otpInputs[5]" 
+        (input)="onOtpInput(5, $event)" 
+        id="otp-input-5" 
+        name="otp6" 
+        #otp6
+      />
+    </div>
+
+    <button type="submit" [disabled]="otpInputs.includes('')">Vérifier</button>
+    <p class="resend">Vous n'avez rien reçu ? <a href="#" (click)="sendOtp()">Renvoyer le code</a></p>
+  </form>
+
+  <p *ngIf="message">{{ message }}</p>
+</div>

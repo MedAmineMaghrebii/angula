@@ -1,0 +1,67 @@
+<div class="derogation-list-container">
+  <div class="header-section">
+    <h2><i class="fas fa-file-alt"></i> Gestion des Demandes de Dérogation</h2>
+    <p class="subtitle">Liste complète des demandes en attente de traitement</p>
+  </div>
+
+  <div class="table-responsive">
+    <table class="derogation-table">
+      <thead>
+        <tr>
+          <th><i class="fas fa-hashtag"></i> ID</th>
+          <th><i class="fas fa-user"></i> Client</th>
+          <th><i class="fas fa-comment-dots"></i> Raison</th>
+          <th><i class="fas fa-calendar-day"></i> Date</th>
+          <th><i class="fas fa-info-circle"></i> Statut</th>
+          <th><i class="fas fa-cogs"></i> Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+<tr *ngFor="let demande of lesDerogation | paginate: { itemsPerPage: 5, currentPage: page }" >
+          <td data-label="ID">{{ demande.idDerogation }}</td>
+          <td data-label="Client">{{ demande.client.nom }} {{ demande.client.prenom }}</td>
+          <td data-label="Raison" class="raison-cell">{{ demande.raison }}</td>
+          <td data-label="Date">{{ demande.datecreation | date: 'dd/MM/yyyy' }}</td>
+          <td data-label="Statut">
+            <span class="status-badge" [ngClass]="{
+              'rejected': demande.statutDerogation === 'REJETEE',
+              'validated': demande.statutDerogation === 'VALIDEE',
+              'in-progress': demande.statutDerogation === 'EN_COURS_DEXAMEN'
+            }">
+              {{ demande.statutDerogation === 'EN_COURS_DEXAMEN' ? 'En cours' : 
+                 demande.statutDerogation === 'VALIDEE' ? 'Validée' : 
+                 demande.statutDerogation === 'REJETEE' ? 'Rejetée' : demande.statutDerogation }}
+            </span>
+          </td>
+          <td data-label="Actions" class="actions-cell">
+            <button *ngIf="demande.statutDerogation !== 'VALIDEE' && demande.statutDerogation !== 'REJETEE'" 
+                    class="action-btn process-btn" 
+                    [routerLink]="['/traitementDemandederogation', demande.idDerogation]">
+              <i class="fas fa-edit"></i> Traiter
+            </button>
+
+            <span *ngIf="demande.statutDerogation === 'VALIDEE' || demande.statutDerogation === 'REJETEE'"
+                  class="traited-text" [ngClass]="{
+                    'validated': demande.statutDerogation === 'VALIDEE',
+                    'rejected': demande.statutDerogation === 'REJETEE'
+                  }">
+              <i class="fas" [ngClass]="{
+                'fa-check-circle': demande.statutDerogation === 'VALIDEE',
+                'fa-times-circle': demande.statutDerogation === 'REJETEE'
+              }"></i>
+              {{ demande.statutDerogation === 'VALIDEE' ? 'Validée' : 'Rejetée' }}
+            </span>
+          </td>
+        </tr> 
+      </tbody>
+    </table>
+    <pagination-controls (pageChange)="page = $event"></pagination-controls>
+
+  </div>
+
+  <div class="empty-state" *ngIf="lesDerogation.length === 0" >
+    <i class="fas fa-inbox"></i>
+    <h3>Aucune demande à afficher</h3>
+    <p>Il n'y a actuellement aucune demande de dérogation en attente.</p>
+  </div>
+</div>

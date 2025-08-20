@@ -1,0 +1,20 @@
+<div class="notification-page">
+  <h2>Alertes & Échéances</h2>
+
+  <!-- Affiche un message pendant le chargement -->
+  <div *ngIf="loading" class="loading">
+    Chargement en cours...
+  </div>
+
+  <!-- Message quand il n’y a aucune notification -->
+  <div *ngIf="!loading && notifications.length === 0" class="no-notifications">
+    Tu n'as pas d'alertes.
+  </div>
+
+  <!-- Liste des notifications -->
+  <ul *ngIf="!loading && notifications.length > 0" class="notification-list">
+    <li *ngFor="let notif of notifications" class="notification-item">
+      <strong>{{ notif.dateEnvoi| date:'short' }}</strong> : {{ notif.message }}
+    </li>
+  </ul>
+</div>

@@ -1,0 +1,80 @@
+<div class="reservation-section">
+  <form [formGroup]="searchForm" (ngSubmit)="$event.preventDefault()" class="search-form" style="margin-bottom: 20px;">
+<input
+  type="number"
+  formControlName="numIdentite"
+  placeholder="Entrez numéro d'identité"
+  class="input-search"
+/>
+<div *ngIf="searchForm.get('numIdentite')?.invalid && (searchForm.get('numIdentite')?.dirty || searchForm.get('numIdentite')?.touched)" class="error-message">
+  <small *ngIf="searchForm.get('numIdentite')?.errors?.['required']">
+    Le numéro d'identité est obligatoire.
+  </small>
+  <small *ngIf="searchForm.get('numIdentite')?.errors?.['pattern']">
+    Le numéro d'identité doit contenir exactement 8 chiffres.
+  </small>
+</div>
+
+  
+  <button type="button" (click)="rechercherParBeneficiaire()" class="btn-search">
+    Rechercher par bénéficiaire
+  </button>
+  
+  <button type="button" (click)="rechercherParExpediteur()" class="btn-search">
+    Rechercher par expéditeur
+  </button>
+</form>
+
+
+
+  <h2 class="reservation-title">
+    <i class="fas fa-file-invoice-dollar title-icon"></i>
+    Liste des réservations de chèques
+    <div class="title-underline"></div>
+  </h2>
+      
+  <div class="reservation-container" >
+    <div *ngIf="lesreservation.length > 0" class="table-responsive">
+      <table class="reservation-table">
+        <thead>
+          <tr>
+            <th>ID Réservation</th>
+            <th>Date</th>
+            <th>N° Chèque</th>
+            <th>Bénéficiaire</th>
+            <th>Expéditeur</th>
+            <th>Traitement</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let res of lesreservation">
+            <td>{{ res.idReservation }}</td>
+            <td>{{ res.dateReservation | date:'dd/MM/yyyy' }}</td>
+            <td>{{ res.cheque.numero }}</td>
+            <td>
+              {{ res.beneficiaire?.prenom }} {{ res.beneficiaire?.nom }}
+            </td>
+            <td>
+              {{ res.expediteur?.prenom }} {{ res.expediteur?.nom }}
+            </td>
+            <td>
+              <ng-container *ngIf="res.etat; else boutonTraiter">
+                <span class="badge badge-success">Traité</span>
+              </ng-container>
+              <ng-template #boutonTraiter>  
+                <button class="btn-process" (click)="traiterReservation(res.idReservation)">
+                  <i class="fas fa-cogs"></i> Traiter
+                </button>
+              </ng-template>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div *ngIf="lesreservation.length === 0" class="no-reservation">
+      <i class="fas fa-info-circle"></i>
+      <p>Aucune réservation disponible.</p>
+    </div>
+  </div>
+</div>

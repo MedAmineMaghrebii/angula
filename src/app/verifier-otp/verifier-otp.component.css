@@ -1,0 +1,206 @@
+/* Base stylisée */
+.otp-container {
+  max-width: 380px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.otp-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.otp-icon {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 1rem;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1.5rem;
+}
+
+.otp-header h2 {
+  color: #2d3748;
+  margin-bottom: 0.5rem;
+}
+
+.otp-header p {
+  color: #718096;
+  margin-top: 0;
+}
+
+/* Inputs OTP */
+.otp-inputs {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.otp-digit {
+  width: 50px;
+  height: 60px;
+  text-align: center;
+  font-size: 1.8rem;
+  font-weight: bold;
+  border: 2px solid #e2e8f0;
+  border-radius: 10px;
+  background: #f8fafc;
+  transition: all 0.3s ease;
+}
+
+.otp-digit:focus {
+  border-color: #667eea;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+  transform: translateY(-2px);
+}
+
+/* Bouton */
+.verify-btn {
+  width: 100%;
+  padding: 1rem;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: all 0.3s ease;
+}
+
+.verify-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+}
+
+.verify-btn i {
+  transition: transform 0.3s ease;
+}
+
+.verify-btn:hover i {
+  transform: translateX(3px);
+}
+
+/* Lien renvoi */
+.resend-text {
+  text-align: center;
+  color: #718096;
+  margin-top: 1.5rem;
+}
+
+.resend-link {
+  color: #667eea;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.resend-link:hover {
+  text-decoration: underline;
+}/* Conteneur général de l'OTP */
+.otp-container {
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.otp-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.otp-icon {
+  font-size: 40px;
+  color: #007bff;
+  margin-bottom: 10px;
+}
+
+h2 {
+  font-size: 24px;
+  margin: 10px 0;
+}
+
+p {
+  font-size: 16px;
+  color: #555;
+}
+
+/* Styles pour le champ OTP */
+.otp-inputs {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.otp-single-input {
+  width: 100%;
+  font-size: 18px;
+  text-align: center;
+  padding: 10px;
+  margin: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  transition: border-color 0.3s;
+  outline: none;
+}
+
+.otp-single-input:focus {
+  border-color: #007bff;
+}
+
+/* Styles des boutons */
+.send-otp-btn, .verify-btn {
+  width: 100%;
+  padding: 12px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  margin-top: 20px;
+}
+
+.send-otp-btn:hover, .verify-btn:hover {
+  background-color: #0056b3;
+}
+
+.send-otp-btn i, .verify-btn i {
+  margin-left: 8px;
+}
+
+p {
+  text-align: center;
+  color: #000000;
+  margin-top: 10px;
+}
+/* Message de succès (validation OK) */
+.status-message.success {
+  color: #155724;
+  background-color: #d4edda;
+  border: 1px solid #c3e6cb;
+}
+
+/* Message d'erreur */
+.status-message.error {
+  color: #000000;
+  background-color: #f8d7da;
+  border: 1px solid #f5c6cb;
+}

@@ -1,0 +1,82 @@
+<div class="container mt-4">
+  <h2><i class="fas fa-building"></i> Modifier une agence</h2>
+
+  <form [formGroup]="agenceForm" (ngSubmit)="onSubmit()">
+
+    <!-- Nom -->
+    <div class="mb-3 form-group">
+      <label for="nom" class="form-label"><i class="fas fa-signature"></i> Nom</label>
+      <i class="fas fa-building input-icon"></i>
+      <input type="text" id="nom" class="form-control" formControlName="nom" placeholder="Nom de l'agence" />
+      <div *ngIf="agenceForm.get('nom')?.touched && agenceForm.get('nom')?.invalid" class="text-danger mt-1">
+        <div *ngIf="agenceForm.get('nom')?.errors?.['required']">
+          <i class="fas fa-exclamation-circle me-2"></i>Le nom est obligatoire.
+        </div>
+        <div *ngIf="agenceForm.get('nom')?.errors?.['minlength']">
+          <i class="fas fa-exclamation-circle me-2"></i>Le nom doit avoir au moins 3 caractères.
+        </div>
+      </div>
+    </div>
+
+    <!-- Adresse -->
+    <div class="mb-3 form-group">
+      <label for="adresse" class="form-label"><i class="fas fa-map-marker-alt"></i> Adresse</label>
+      <i class="fas fa-map-pin input-icon"></i>
+      <input type="text" id="adresse" class="form-control" formControlName="adresse" placeholder="Adresse complète" />
+      <div *ngIf="agenceForm.get('adresse')?.touched && agenceForm.get('adresse')?.invalid" class="text-danger mt-1">
+        <div *ngIf="agenceForm.get('adresse')?.errors?.['required']">
+          <i class="fas fa-exclamation-circle me-2"></i>L'adresse est obligatoire.
+        </div>
+        <div *ngIf="agenceForm.get('adresse')?.errors?.['minlength']">
+          <i class="fas fa-exclamation-circle me-2"></i>L'adresse doit avoir au moins 5 caractères.
+        </div>
+      </div>
+      <div *ngIf="adresseExiste" class="text-danger mt-1">
+        <i class="fas fa-times-circle me-2"></i>Cette adresse est déjà utilisée par une autre agence.
+      </div>
+    </div>
+
+    <!-- Téléphone -->
+    <div class="mb-3 form-group">
+      <label for="telephone" class="form-label"><i class="fas fa-phone-alt"></i> Téléphone</label>
+      <i class="fas fa-mobile-alt input-icon"></i>
+      <input type="text" id="telephone" class="form-control" formControlName="telephone" placeholder="XX XXX XXX" maxlength="8" />
+      <div *ngIf="agenceForm.get('telephone')?.touched && agenceForm.get('telephone')?.invalid" class="text-danger mt-1">
+        <div *ngIf="agenceForm.get('telephone')?.errors?.['required']">
+          <i class="fas fa-exclamation-circle me-2"></i>Le téléphone est obligatoire.
+        </div>
+        <div *ngIf="agenceForm.get('telephone')?.errors?.['pattern']">
+          <i class="fas fa-exclamation-circle me-2"></i>Le téléphone doit contenir exactement 8 chiffres.
+        </div>
+      </div>
+      <div *ngIf="telephoneExiste" class="text-danger mt-1">
+        <i class="fas fa-times-circle me-2"></i>Ce numéro de téléphone est déjà utilisé par une autre agence.
+      </div>
+    </div>
+
+    <!-- Email -->
+    <div class="mb-3 form-group">
+      <label for="email" class="form-label"><i class="fas fa-envelope"></i> Email</label>
+      <i class="fas fa-at input-icon"></i>
+      <input type="email" id="email" class="form-control" formControlName="email" placeholder="email@exemple.com" />
+      <div *ngIf="agenceForm.get('email')?.touched && agenceForm.get('email')?.invalid" class="text-danger mt-1">
+        <div *ngIf="agenceForm.get('email')?.errors?.['required']">
+          <i class="fas fa-exclamation-circle me-2"></i>L'email est obligatoire.
+        </div>
+        <div *ngIf="agenceForm.get('email')?.errors?.['email']">
+          <i class="fas fa-exclamation-circle me-2"></i>Format d'email invalide.
+        </div>
+      </div>
+      <div *ngIf="emailExiste" class="text-danger mt-1">
+        <i class="fas fa-times-circle me-2"></i>Cet email est déjà utilisé par une autre agence.
+      </div>
+    </div>
+
+    <!-- Boutons -->
+    <div class="d-flex gap-2">
+      <button type="submit" class="btn btn-primary" [disabled]="agenceForm.invalid">
+        <i class="fas fa-save me-2"></i>Modifier
+      </button>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,169 @@
+<div *ngIf="clientForm" class="client-edit-container">
+  <h2 class="edit-title">
+    <svg class="icon" viewBox="0 0 24 24">
+      <path d="M20.71,7.04C21.1,6.65 21.1,6 20.71,5.63L18.37,3.29C18,2.9 17.35,2.9 16.96,3.29L15.12,5.12L18.87,8.87M3,17.25V21H6.75L17.81,9.93L14.06,6.18L3,17.25Z" />
+    </svg>
+    Modifier le client
+  </h2>
+
+  <div class="edit-content">
+    <!-- Partie Anciennes données -->
+    <div class="current-data">
+      <h3 class="section-title">
+        <svg class="icon" viewBox="0 0 24 24">
+          <path d="M11,9H13V7H11M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M11,17H13V11H11V17Z" />
+        </svg>
+        Données actuelles
+      </h3>
+      <div class="data-item">
+        <svg class="icon" viewBox="0 0 24 24">
+          <path d="M12,4A4,4 0 0,1 16,8A4,4 0 0,1 12,12A4,4 0 0,1 8,8A4,4 0 0,1 12,4M12,14C16.42,14 20,15.79 20,18V20H4V18C4,15.79 7.58,14 12,14Z" />
+        </svg>
+        <p><strong>Nom :</strong> {{ clientForm.get('nom')?.value }}</p>
+      </div>
+      <div class="data-item">
+        <svg class="icon" viewBox="0 0 24 24">
+          <path d="M12,4A4,4 0 0,1 16,8A4,4 0 0,1 12,12A4,4 0 0,1 8,8A4,4 0 0,1 12,4M12,14C16.42,14 20,15.79 20,18V20H4V18C4,15.79 7.58,14 12,14Z" />
+        </svg>
+        
+        <p><strong>Prénom :</strong> {{ clientForm.get('prenom')?.value }}</p>
+      </div>
+      <div class="data-item">
+        <svg class="icon" viewBox="0 0 24 24">
+          <path d="M22 6C22 4.9 21.1 4 20 4H4C2.9 4 2 4.9 2 6V18C2 19.1 2.9 20 4 20H20C21.1 20 22 19.1 22 18V6M20 6L12 11L4 6H20M20 18H4V8L12 13L20 8V18Z" />
+        </svg>
+        <p><strong>Email :</strong> {{ clientForm.get('email')?.value }}</p>
+      </div>
+      <div class="data-item">
+        <svg class="icon" viewBox="0 0 24 24">
+          <path d="M6.62,10.79C8.06,13.62 10.38,15.94 13.21,17.38L15.41,15.18C15.69,14.9 16.08,14.82 16.43,14.93C17.55,15.3 18.75,15.5 20,15.5A1,1 0 0,1 21,16.5V20A1,1 0 0,1 20,21A17,17 0 0,1 3,4A1,1 0 0,1 4,3H7.5A1,1 0 0,1 8.5,4C8.5,5.25 8.7,6.45 9.07,7.57C9.18,7.92 9.1,8.31 8.82,8.59L6.62,10.79Z" />
+        </svg>
+        <p><strong>Téléphone :</strong> {{ clientForm.get('telephone')?.value }}</p>
+      </div>
+      <div class="data-item">
+        <svg class="icon" viewBox="0 0 24 24">
+          <path d="M11,16V8A2,2 0 0,1 13,6H19A2,2 0 0,1 21,8V16A2,2 0 0,1 19,18H13A2,2 0 0,1 11,16M13,16H19V8H13V16M3,12V6A2,2 0 0,1 5,4H11A2,2 0 0,1 13,6V12A2,2 0 0,1 11,14H5A2,2 0 0,1 3,12M5,12H11V6H5V12Z" />
+        </svg>
+        <p><strong>N° Compte :</strong> {{ clientForm.get('ncp')?.value }}</p>
+      </div>
+      <div class="data-item">
+        <svg class="icon" viewBox="0 0 24 24">
+          <path d="M12,1L3,5V11C3,16.55 6.84,21.74 12,23C17.16,21.74 21,16.55 21,11V5L12,1M12,7C13.4,7 14.8,8.1 14.8,9.5V11C15.4,11 16,11.6 16,12.3V15.8C16,16.4 15.4,17 14.7,17H9.2C8.6,17 8,16.4 8,15.7V12.2C8,11.6 8.6,11 9.2,11V9.5C9.2,8.1 10.6,7 12,7M12,8.2C11.2,8.2 10.5,8.7 10.5,9.5V11H13.5V9.5C13.5,8.7 12.8,8.2 12,8.2Z" />
+        </svg>
+        <p><strong>Compte Fermé :</strong> {{ clientForm.get('compteferme')?.value ? 'Oui' : 'Non' }}</p>
+      </div>
+      <div class="data-item">
+        <svg class="icon" viewBox="0 0 24 24">
+          <path d="M12,1L3,5V11C3,16.55 6.84,21.74 12,23C17.16,21.74 21,16.55 21,11V5L12,1M12,7C13.4,7 14.8,8.1 14.8,9.5V11C15.4,11 16,11.6 16,12.3V15.8C16,16.4 15.4,17 14.7,17H9.2C8.6,17 8,16.4 8,15.7V12.2C8,11.6 8.6,11 9.2,11V9.5C9.2,8.1 10.6,7 12,7M12,8.2C11.2,8.2 10.5,8.7 10.5,9.5V11H13.5V9.5C13.5,8.7 12.8,8.2 12,8.2Z" />
+        </svg>
+        <p><strong>salaire :</strong> {{ clientForm.get('salaire')?.value | currency }}</p>
+      </div>
+    </div>
+
+    <!-- Partie Formulaire (nouvelles valeurs) -->
+    <div class="edit-form">
+      <h3 class="section-title">
+        <svg class="icon" viewBox="0 0 24 24">
+          <path d="M20.71,7.04C21.1,6.65 21.1,6 20.71,5.63L18.37,3.29C18,2.9 17.35,2.9 16.96,3.29L15.12,5.12L18.87,8.87M3,17.25V21H6.75L17.81,9.93L14.06,6.18L3,17.25Z" />
+        </svg>
+        Modifier les données
+      </h3>
+      <form [formGroup]="clientForm" (ngSubmit)="onSubmit()" class="form-fields">
+        <div class="form-group">
+          <label>
+            <svg class="icon" viewBox="0 0 24 24">
+              <path d="M12,4A4,4 0 0,1 16,8A4,4 0 0,1 12,12A4,4 0 0,1 8,8A4,4 0 0,1 12,4M12,14C16.42,14 20,15.79 20,18V20H4V18C4,15.79 7.58,14 12,14Z" />
+            </svg>
+            Nom:
+          </label>
+          <input type="text" formControlName="nom" class="form-input">
+        </div>
+         <div *ngIf="clientForm.get('nom')?.touched && clientForm.get('nom')?.invalid">
+        <small  class="error" *ngIf="clientForm.get('nom')?.errors?.['required']">Nom requis</small>
+        <small   class="error" *ngIf="clientForm.get('nom')?.errors?.['minlength']">Au moins 2 caractères</small>
+      </div>
+
+        <div class="form-group">
+          <label>
+            <svg class="icon" viewBox="0 0 24 24">
+              <path d="M12,4A4,4 0 0,1 16,8A4,4 0 0,1 12,12A4,4 0 0,1 8,8A4,4 0 0,1 12,4M12,14C16.42,14 20,15.79 20,18V20H4V18C4,15.79 7.58,14 12,14Z" />
+            </svg>
+            Prénom:
+          </label>
+          <input type="text" formControlName="prenom" class="form-input">
+             
+        </div>
+         <div *ngIf="clientForm.get('prenom')?.touched && clientForm.get('prenom')?.invalid">
+        <small class="error" *ngIf="clientForm.get('prenom')?.errors?.['required']">Prénom requis</small>
+        <small class="error" *ngIf="clientForm.get('prenom')?.errors?.['minlength']">Au moins 2 caractères</small>
+      </div>
+
+        <div class="form-group">
+          <label>
+            <svg class="icon" viewBox="0 0 24 24">
+              <path d="M22 6C22 4.9 21.1 4 20 4H4C2.9 4 2 4.9 2 6V18C2 19.1 2.9 20 4 20H20C21.1 20 22 19.1 22 18V6M20 6L12 11L4 6H20M20 18H4V8L12 13L20 8V18Z" />
+            </svg>
+            Email:
+          </label>
+          <input type="email" formControlName="email" class="form-input">
+        </div>
+         <div *ngIf="emailExistsError">
+    <small class="error">{{emailExistsError}}</small>
+  </div>
+
+        <div class="form-group">
+          <label>
+            <svg class="icon" viewBox="0 0 24 24">
+              <path d="M6.62,10.79C8.06,13.62 10.38,15.94 13.21,17.38L15.41,15.18C15.69,14.9 16.08,14.82 16.43,14.93C17.55,15.3 18.75,15.5 20,15.5A1,1 0 0,1 21,16.5V20A1,1 0 0,1 20,21A17,17 0 0,1 3,4A1,1 0 0,1 4,3H7.5A1,1 0 0,1 8.5,4C8.5,5.25 8.7,6.45 9.07,7.57C9.18,7.92 9.1,8.31 8.82,8.59L6.62,10.79Z" />
+            </svg>
+            Téléphone:
+          </label>
+          <input type="text" formControlName="telephone" class="form-input">
+           <div *ngIf="clientForm.get('telephone')?.invalid && clientForm.get('telephone')?.touched" class="error">
+    Le numéro de téléphone est requis et doit contenir 8  chiffres.
+  </div>
+        </div>
+        <div *ngIf="emailExistsError">
+    <small class="error">{{telephoneExistsError}}</small>
+  </div>
+
+  <div class="form-group">
+  <label>
+    <svg class="icon" viewBox="0 0 24 24">
+      <path d="M12,1L3,5V11C3,16.55 6.84,21.74 12,23C17.16,21.74 21,16.55 21,11V5L12,1M12,7C13.4,7 14.8,8.1 14.8,9.5V11C15.4,11 16,11.6 16,12.3V15.8C16,16.4 15.4,17 14.7,17H9.2C8.6,17 8,16.4 8,15.7V12.2C8,11.6 8.6,11 9.2,11V9.5C9.2,8.1 10.6,7 12,7M12,8.2C11.2,8.2 10.5,8.7 10.5,9.5V11H13.5V9.5C13.5,8.7 12.8,8.2 12,8.2Z" />
+    </svg>
+    Salaire:
+  </label>
+  <input type="number" formControlName="salaire" class="form-input">
+  <div *ngIf="clientForm.get('salaire')?.invalid && (clientForm.get('salaire')?.dirty || clientForm.get('salaire')?.touched)" class="error-messages">
+    <div *ngIf="clientForm.get('salaire')?.errors?.['required']" class="error-message">
+      Le salaire est obligatoire
+    </div>
+    <div *ngIf="clientForm.get('salaire')?.errors?.['min']" class="error-message">
+      Le salaire ne peut pas être négatif
+    </div>
+  </div>
+</div>
+
+        <div class="form-group checkbox-group">
+          <label>
+            <svg class="icon" viewBox="0 0 24 24">
+              <path d="M12,1L3,5V11C3,16.55 6.84,21.74 12,23C17.16,21.74 21,16.55 21,11V5L12,1M12,7C13.4,7 14.8,8.1 14.8,9.5V11C15.4,11 16,11.6 16,12.3V15.8C16,16.4 15.4,17 14.7,17H9.2C8.6,17 8,16.4 8,15.7V12.2C8,11.6 8.6,11 9.2,11V9.5C9.2,8.1 10.6,7 12,7M12,8.2C11.2,8.2 10.5,8.7 10.5,9.5V11H13.5V9.5C13.5,8.7 12.8,8.2 12,8.2Z" />
+            </svg>
+            Compte Fermé:
+          </label>
+          <input type="checkbox" formControlName="compteferme" class="form-checkbox">
+        </div>
+
+    
+
+        <button type="submit" class="submit-button">
+          <svg class="icon" viewBox="0 0 24 24">
+            <path d="M15,9H5V5H15M12,19A3,3 0 0,1 9,16A3,3 0 0,1 12,13A3,3 0 0,1 15,16A3,3 0 0,1 12,19M17,3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V7L17,3Z" />
+          </svg>
+          Enregistrer
+        </button>
+      </form>
+    </div>
+  </div>
+</div>

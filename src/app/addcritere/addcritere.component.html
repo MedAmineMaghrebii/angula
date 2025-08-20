@@ -1,0 +1,58 @@
+<h2>Ajout des critères pour le client ayant le numéro d'identité {{ numIdentite }}</h2>
+
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+
+  <div>
+    <label>Classement</label>
+    <input type="number" formControlName="classement"
+           [ngClass]="{'invalid': form.get('classement')?.invalid && form.get('classement')?.touched}">
+    <div *ngIf="form.get('classement')?.invalid && form.get('classement')?.touched" class="error">
+      Ce champ est requis.
+    </div>
+      <div *ngIf="form.get('classement')?.errors?.['min'] && form.get('classement')?.touched" class="error">
+    La valeur ne peut pas être négative.
+  </div>
+  </div>
+
+  <div>
+    <label>CNP</label>
+    <input type="number" formControlName="cnp"
+           [ngClass]="{'invalid': form.get('cnp')?.invalid && form.get('cnp')?.touched}">
+    <div *ngIf="form.get('cnp')?.invalid && form.get('cnp')?.touched" class="error">
+      Ce champ est requis.
+    </div>
+      <div *ngIf="form.get('cnp')?.errors?.['min'] && form.get('cnp')?.touched" class="error">
+    La valeur ne peut pas être négative.
+  </div>
+  </div>
+
+  <div>
+    <label>Préavis régularisés</label>
+    <input type="number" formControlName="preavisRegularises"
+           [ngClass]="{'invalid': form.get('preavisRegularises')?.invalid && form.get('preavisRegularises')?.touched}">
+    <div *ngIf="form.get('preavisRegularises')?.invalid && form.get('preavisRegularises')?.touched" class="error">
+      Ce champ est requis.
+    </div>
+      <div *ngIf="form.get('preavisRegularises')?.errors?.['min'] && form.get('preavisRegularises')?.touched" class="error">
+    La valeur ne peut pas être négative.
+  </div>
+  </div>
+
+  <div>
+    <label>
+      <input type="checkbox" formControlName="gelJudiciaire"> Gel judiciaire
+    </label>
+  </div>
+
+  <div>
+    <label>
+      <input type="checkbox" formControlName="oppositionFicheClientCompte"> Opposition fiche client/compte
+    </label>
+  </div>
+
+  <button type="submit" [disabled]="form.invalid">Enregistrer</button>
+</form>
+
+<!-- Message de succès -->
+

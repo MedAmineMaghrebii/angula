@@ -1,0 +1,177 @@
+/* les-demande-derogation.component.css */
+.table-container {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  max-width: 1200px;
+  margin: 2rem auto;
+  margin-right: 80px;
+  padding: 1.5rem;
+  background: #f8f9fa;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  animation: fadeIn 0.5s ease-in-out;
+
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h2 {
+  color: #2c3e50;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+  position: relative;
+  padding-bottom: 10px;
+}
+
+h2::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 3px;
+  background: linear-gradient(90deg, #3498db, #2ecc71);
+}
+
+.demande-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  animation: slideIn 0.6s ease-out;
+}
+
+@keyframes slideIn {
+  from { transform: translateX(-20px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+.demande-table thead {
+  background: linear-gradient(135deg, #2c3e50, #2c3e50);
+  color: white;
+}
+
+.demande-table th {
+  padding: 15px;
+  text-align: left;
+  font-weight: 500;
+  position: relative;
+}
+
+.demande-table th:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 60%;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.demande-table tbody tr {
+  transition: all 0.2s ease;
+  background-color: white;
+}
+
+.demande-table tbody tr:nth-child(even) {
+  background-color: #f8fafc;
+}
+
+.demande-table tbody tr:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  background-color: #f0f7ff;
+}
+
+.demande-table td {
+  padding: 12px 15px;
+  border-bottom: 1px solid #e9ecef;
+  color: #495057;
+}
+
+.demande-table td:first-child {
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+/* Status Styles */
+.valide {
+  background-color: #d4edda;
+  color: #155724;
+  padding: 5px 10px 5px 25px;
+  border-radius: 20px;
+  position: relative;
+  font-weight: 500;
+}
+
+.valide::before {
+  content: '✓';
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.rejetee {
+  background-color: #f8d7da;
+  color: #721c24;
+  padding: 5px 10px 5px 25px;
+  border-radius: 20px;
+  position: relative;
+  font-weight: 500;
+}
+
+.rejetee::before {
+  content: '✗';
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* Client name styling */
+.demande-table td:nth-child(3) {
+  font-weight: 500;
+  color: #2980b9;
+}
+
+/* Date styling */
+.demande-table td:nth-child(5) {
+  font-family: 'Courier New', monospace;
+  color: #6c757d;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .table-container {
+    padding: 1rem;
+    margin: 1rem;
+  }
+  
+  .demande-table {
+    display: block;
+    overflow-x: auto;
+  }
+  
+  h2 {
+    font-size: 1.3rem;
+  }
+}
+
+/* Add a subtle pulse animation for new requests */
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.4); }
+  70% { box-shadow: 0 0 0 10px rgba(46, 204, 113, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(46, 204, 113, 0); }
+}
+
+.new-request {
+  animation: pulse 1.5s infinite;
+}

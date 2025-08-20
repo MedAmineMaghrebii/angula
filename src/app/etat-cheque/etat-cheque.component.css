@@ -1,0 +1,158 @@
+.cheque-list {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 1.5rem;
+  background-color: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.cheque-list h2 {
+  color: #2c3e50;
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+  border-bottom: 2px solid #f0f2f5;
+  padding-bottom: 0.75rem;
+}
+
+.filter-buttons {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.filter-buttons button {
+  background-color: #f8f9fa;
+  border: 1px solid #dee2e6;
+  color: #495057;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.filter-buttons button:hover {
+  background-color: #e9ecef;
+  border-color: #ced4da;
+}
+
+.filter-buttons button i {
+  font-size: 0.9rem;
+}
+
+.cheque-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1.5rem;
+}
+
+.cheque-table thead {
+  background-color: #f8f9fa;
+}
+
+.cheque-table th {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  color: #495057;
+  font-weight: 600;
+  border-bottom: 2px solid #dee2e6;
+}
+
+.cheque-table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #e9ecef;
+  color: #212529;
+}
+
+.cheque-table tr:hover {
+  background-color: #f8f9fa;
+}
+
+.status-icon {
+  margin-right: 0.5rem;
+}
+
+.fa-clock { color: #6c757d; }
+.fa-file-export { color: #0d6efd; }
+.fa-check-circle { color: #198754; }
+.fa-times-circle { color: #dc3545; }
+.fa-ban { color: #6c757d; }
+
+.no-cheques-message {
+  text-align: center;
+  color: #6c757d;
+  padding: 2rem;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+}
+
+/* Pagination styles */
+.pagination-controls {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+
+.pagination-controls ::ng-deep .ngx-pagination {
+  display: flex;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+}
+
+.pagination-controls ::ng-deep .ngx-pagination li {
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.pagination-controls ::ng-deep .ngx-pagination a,
+.pagination-controls ::ng-deep .ngx-pagination button {
+  padding: 0.5rem 0.75rem;
+  text-decoration: none;
+  color: #0d6efd;
+  background-color: #f8f9fa;
+  border: 1px solid #dee2e6;
+  transition: all 0.3s ease;
+}
+
+.pagination-controls ::ng-deep .ngx-pagination a:hover,
+.pagination-controls ::ng-deep .ngx-pagination button:hover {
+  background-color: #e9ecef;
+}
+
+.pagination-controls ::ng-deep .ngx-pagination .current {
+  background-color: #0d6efd;
+  color: white;
+  border-color: #0d6efd;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .cheque-list {
+    padding: 1rem;
+  }
+  
+  .cheque-table {
+    font-size: 0.9rem;
+  }
+  
+  .cheque-table th, 
+  .cheque-table td {
+    padding: 0.5rem;
+  }
+  
+  .filter-buttons {
+    gap: 0.5rem;
+  }
+  
+  .filter-buttons button {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.8rem;
+  }
+}

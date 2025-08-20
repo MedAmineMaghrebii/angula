@@ -1,0 +1,38 @@
+<div class="table-container">
+    <h2>
+      <i class="fas fa-file-alt" style="margin-right: 10px;"></i>
+      Liste des Demandes de Dérogation Carnet de Chèque
+    </h2>
+    <table class="demande-table">
+      <thead>
+        <tr>
+          <th><i class="fas fa-id-card"></i> ID</th>
+          <th><i class="fas fa-comment-alt"></i> Raison</th>
+          <th><i class="fas fa-user-tie"></i> Client</th>
+          <th><i class="fas fa-info-circle"></i> Statut</th>
+          <th><i class="far fa-calendar-alt"></i> Date de création</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let demande of LesDemandeDerogation" >
+          <td>{{ demande.idDerogation }}</td>
+          <td>
+            <i class="fas fa-file-invoice" style="margin-right: 8px; color: #6c757d;"></i>
+            {{ demande.raison }}
+          </td>
+          <td>
+            <i class="fas fa-user-circle" style="margin-right: 8px; color: #3498db;"></i>
+            {{ demande.client.nom }} {{ demande.client.prenom }}
+          </td>
+          <td>
+         
+              {{ demande.statutDerogation }}
+          </td>
+          <td>
+            <i class="far fa-clock" style="margin-right: 8px; color: #6c757d;"></i>
+            {{ demande.datecreation | date:'dd/MM/yyyy' }}
+          </td>
+        </tr>
+      </tbody>
+    </table>
+</div>

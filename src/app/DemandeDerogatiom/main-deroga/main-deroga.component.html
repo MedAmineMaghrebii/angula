@@ -1,0 +1,107 @@
+<div class="derogation-container">
+  <div class="derogation-card">
+    <!-- En-tête avec animation -->
+    <div class="derogation-header">
+      <div class="header-icon">
+        <i class="fas fa-file-signature floating"></i>
+        <div class="icon-circle"></div>
+      </div>
+      <h2>Demande de dérogation</h2>
+      <p class="subtitle">Veuillez remplir ce formulaire pour soumettre votre demande</p>
+    </div>
+
+    <!-- Formulaire -->
+    <form [formGroup]="offreForm" (ngSubmit)="envoye()" class="derogation-form">
+      <!-- Nombre de chèques -->
+      <div class="form-group" [class.error]="offreForm.get('nombreCheques')?.invalid && offreForm.get('nombreCheques')?.touched">
+        <label>
+          <i class="fas fa-sticky-note"></i> Nombre de chèques
+        </label>
+        <div class="input-container">
+          <input 
+            type="number" 
+            formControlName="nombreCheques" 
+            placeholder="Entre 15 et 25"
+          />
+          <i class="fas fa-hashtag input-icon"></i>
+        </div>
+        <div class="error-messages" @slideInOut *ngIf="offreForm.get('nombreCheques')?.invalid && offreForm.get('nombreCheques')?.touched">
+          <div class="error-message" *ngIf="offreForm.get('nombreCheques')?.hasError('required')">
+            <i class="fas fa-exclamation-circle"></i> Le nombre de chèques est obligatoire.
+          </div>
+          <div class="error-message" *ngIf="offreForm.get('nombreCheques')?.errors?.['min']">
+            <i class="fas fa-exclamation-circle"></i> Minimum 15 chèques requis.
+          </div>
+          <div class="error-message" *ngIf="offreForm.get('nombreCheques')?.errors?.['max']">
+            <i class="fas fa-exclamation-circle"></i> Maximum 25 chèques autorisés.
+          </div>
+        </div>
+      </div>
+
+      <!-- Plafond par chèque -->
+      <div class="form-group" [class.error]="offreForm.get('plafondParCheque')?.invalid && offreForm.get('plafondParCheque')?.touched">
+        <label>
+          <i class="fas fa-money-bill-wave"></i> Plafond par chèque (TND)
+        </label>
+        <div class="input-container">
+          <input 
+            type="number" 
+            formControlName="plafondParCheque" 
+            placeholder="Entre 700 et 1200 TND"
+          />
+          <i class="fas fa-dinar-sign input-icon"></i>
+        </div>
+        <div class="error-messages" @slideInOut *ngIf="offreForm.get('plafondParCheque')?.invalid && offreForm.get('plafondParCheque')?.touched">
+          <div class="error-message" *ngIf="offreForm.get('plafondParCheque')?.hasError('required')">
+            <i class="fas fa-exclamation-circle"></i> Le plafond est obligatoire.
+          </div>
+          <div class="error-message" *ngIf="offreForm.get('plafondParCheque')?.errors?.['min']">
+            <i class="fas fa-exclamation-circle"></i> Minimum 700 TND requis.
+          </div>
+          <div class="error-message" *ngIf="offreForm.get('plafondParCheque')?.errors?.['max']">
+            <i class="fas fa-exclamation-circle"></i> Maximum 1200 TND autorisé.
+          </div>
+        </div>
+      </div>
+
+      <!-- Motif -->
+      <div class="form-group" [class.error]="offreForm.get('motif')?.invalid && offreForm.get('motif')?.touched">
+        <label>
+          <i class="fas fa-align-left"></i> Motif (minimum 50 caractères)
+        </label>
+        <div class="textarea-container">
+          <textarea
+            formControlName="motif"
+            rows="5"
+            placeholder="Décrivez en détail le motif de votre demande..."
+            
+          ></textarea>
+          <div class="char-counter" *ngIf="offreForm.get('motif')?.value">
+          </div>
+        </div>
+        <div class="error-messages" @slideInOut *ngIf="offreForm.get('motif')?.invalid && offreForm.get('motif')?.touched">
+          <div class="error-message" *ngIf="offreForm.get('motif')?.hasError('required')">
+            <i class="fas fa-exclamation-circle"></i> Le motif est obligatoire.
+          </div>
+          <div class="error-message" *ngIf="offreForm.get('motif')?.errors?.['minlength']">
+            <i class="fas fa-exclamation-circle"></i> Minimum 50 caractères requis.
+          </div>
+        </div>
+      </div>
+
+      <!-- Bouton de soumission -->
+      <button 
+        type="submit" 
+        class="submit-btn"
+        [disabled]="offreForm.invalid"
+        [class.disabled]="offreForm.invalid"
+      >
+      Envoyer 
+         
+        <div class="ripple-effect" *ngIf="!offreForm.invalid"></div>
+      </button>
+    </form>
+  </div>
+</div>
+  
+ 

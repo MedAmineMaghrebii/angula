@@ -1,0 +1,33 @@
+<div class="sidebar" [class.closed]="isClosed">
+    <div class="toggle-btn" (click)="toggleSidebar()">
+    </div>
+  
+    <div class="sidebar-header">
+      <div class="logo">
+        <img src="AttijariLogo.png" alt="Logo">
+      </div>
+    </div>
+  
+    <nav class="nav">
+      <ul>
+        <li><a routerLink="/Home" class="nav-item"><i class="fas fa-home"></i> <span>Accueil</span></a></li>
+        <li><a routerLink="/DemandeCarnetCheque" class="nav-item"><i class="fas fa-book"></i> <span>Demander un Carnet </span></a></li>
+        <li><a routerLink="/scanne" class="nav-item"><i class="fas fa-qrcode"></i> <span>Scanner un Chèque</span></a></li>
+        <li><a href="/etatCheque" class="nav-item"><i class="fas fa-check-circle"></i> <span>État des Chèques</span></a></li>
+        <li><a href="/LesDemandes" class="nav-item"><i class="fas fa-history"></i> <span>Mes demandes de carnet de chèques</span></a></li>
+<li>
+  <a href="/Lesdemandederogation" class="nav-item demande-derogation">
+    <i class="fas fa-file-signature"></i> <span> Mes demandes de dérogation</span>
+  </a>
+</li>
+
+      </ul>
+    </nav>
+  
+    <div class="logout">
+  <a routerLink="" class="nav-item" (click)="logout($event)">
+    <i class="fas fa-sign-out-alt"></i> <span>Logout</span>
+  </a>
+</div>
+  </div>
+  

@@ -1,0 +1,43 @@
+<div class="otp-container">
+  <div class="otp-header">
+    <div class="otp-icon">
+      <i class="fas fa-shield-alt"></i>
+    </div>
+    <h2>Vérification de Sécurité</h2>
+    <p>Veuillez entrer le code OTP envoyé à votre e-mail</p>
+  </div>
+  <!-- Formulaire pour envoyer l'OTP -->
+  <form class="otp-form" [formGroup]="formOtp" (ngSubmit)="sendOtp()">
+    <div class="otp-inputs">
+      <input 
+        type="text"   
+        maxlength="6"   
+        class="otp-single-input" 
+        name="otp" 
+        inputmode="numeric" 
+        pattern="[0-9]*" 
+        placeholder="Entrez le code OTP" 
+        formControlName="otp"
+
+
+      >
+    </div>
+
+    <!-- Bouton pour envoyer l'OTP -->
+    <button *ngIf="!otpSent" type="submit" class="send-otp-btn">
+      Envoyer OTP
+      <i class="fas fa-arrow-right"></i>
+    </button>
+
+    <!-- Bouton pour vérifier l'OTP -->
+    <button *ngIf="otpSent" type="button" (click)="verifyOtp()" class="verify-btn">
+      Vérifier OTP
+      <i class="fas fa-arrow-right"></i>
+    </button>
+    
+
+    <!-- Message de statut -->
+    <p>{{ message }}</p>
+    <p *ngIf="messageerreur">{{messageerreur}}</p>
+  </form>
+</div>

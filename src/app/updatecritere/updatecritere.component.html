@@ -1,0 +1,44 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+  
+
+
+  <div>
+    <label for="classement">Classement</label>
+        <select formControlName="classement" class="form-select">
+         
+          <option value="" disabled>Sélectionnez un classement</option>
+          <option value="0">0 - Client Sain</option>
+          <option value="1">1 - Client Moyennement Risqué</option>
+          <option value="2">2 - Client à Risque</option>1
+        </select>
+  </div>
+
+  <div>
+    <label for="cnp">CNP</label>
+    <input id="cnp" type="number" formControlName="cnp">
+  </div>
+
+  <div>
+    <label>
+      <input type="checkbox" formControlName="gelJudiciaire">
+      Gel judiciaire
+    </label>
+  </div>
+
+  <div>
+    <label>
+      <input type="checkbox" formControlName="oppositionFicheClientCompte">
+      Opposition fiche client compte
+    </label>
+  </div>
+
+  <div>
+    <label for="preavisRegularises">Préavis régularisés</label>
+    <input id="preavisRegularises" type="number" formControlName="preavisRegularises">
+  </div>
+
+  <button type="submit">Mettre à jour</button>
+</form>
+
+<div *ngIf="successMessage">{{ successMessage }}</div>
+<div *ngIf="errorMessage">{{ errorMessage }}</div>

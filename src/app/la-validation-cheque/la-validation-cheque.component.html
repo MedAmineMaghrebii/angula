@@ -1,0 +1,215 @@
+
+<div *ngIf="chequetrouve" class="cheque-details-container">
+
+    <!-- En-tête avec animation -->
+    
+    <div class="cheque-header">
+    
+    <div class="header-icon">
+    
+    <i class="fas fa-file-invoice-dollar floating"></i>
+    
+    <div class="icon-pulse"></div>
+    
+    </div>
+    
+    <h2>Détails du Chèque</h2>
+    
+    <p class="subtitle">Informations complètes sur le chèque sélectionné</p>
+    
+    </div>
+    
+    
+    
+    <!-- Carte de détails -->
+    
+    <div class="cheque-card">
+    
+    <div class="cheque-info">
+    
+    <div class="info-item">
+    
+    <div class="info-icon">
+    
+    <i class="fas fa-hashtag"></i>
+    
+    </div>
+    
+    <div class="info-content">
+    
+    <span class="info-label">Numéro</span>
+    
+    <span class="info-value">{{ chequetrouve.numero }}</span>
+    
+    </div>
+    
+    </div>
+    
+    
+    
+    <div class="info-item">
+    
+    <div class="info-icon">
+    
+    <i class="fas fa-money-bill-wave"></i>
+    
+    </div>
+    
+    <div class="info-content">
+    
+    <span class="info-label">Montant</span>
+    
+    <span class="info-value">{{ chequetrouve.montant }} TND</span>
+    
+    </div>
+    
+    </div>
+    
+    
+    
+    <div class="info-item">
+    
+    <div class="info-icon">
+    
+    <i class="fas fa-calendar-day"></i>
+    
+    </div>
+    
+    <div class="info-content">
+    
+    <span class="info-label">Date d'émission</span>
+    
+    <span class="info-value">{{ chequetrouve.dateEmission }}</span>
+    
+    </div>
+    
+    </div>
+    
+    </div>
+    
+    
+    
+    <!-- QR Code -->
+    
+    <div class="qr-section" *ngIf="chequetrouve.qrCodeImage" @fadeIn>
+    
+    <div class="qr-header">
+    
+    <i class="fas fa-qrcode"></i>
+    
+    <h3>QR Code</h3>
+    
+    </div>
+    
+    <div class="qr-code-container">
+    
+    <img [src]="'data:image/png;base64,' + chequetrouve.qrCodeImage" alt="QR Code" class="qr-image">
+    
+    <div class="qr-hover-effect">
+    
+    <i class="fas fa-search-plus"></i>
+    
+    <span>Agrandir</span>
+    
+    </div>
+    
+    </div>
+    
+    </div>
+    
+    
+    
+    <!-- Saisie du montant -->
+    
+    <div class="amount-section">
+    
+    <div class="amount-header">
+    
+    <i class="fas fa-edit"></i>
+    
+    <h3>Saisir le Montant</h3>
+    
+    </div>
+    
+    <form [formGroup]="chequeForm" >
+    
+    
+    
+    <input
+    
+    type="number"
+    
+    placeholder="250.00"
+    
+    step="0.01"
+    
+    min="0"
+    
+    class="modern-input"
+    
+    formControlName="montant"
+    
+    />
+    
+    
+    
+    
+    
+    <div class="input-hint">Veuillez saisir le montant en dinars tunisiens</div>
+    
+    
+    
+    <!-- Messages d'erreur de validation -->
+    
+    <div *ngIf="chequeForm.get('montant')?.invalid " class="error-message">
+    
+    <div *ngIf="chequeForm.get('montant')?.hasError('required')">Le montant est requis.</div>
+    
+    <div *ngIf="chequeForm.get('montant')?.hasError('min')">Le montant doit être supérieur à 0.</div>
+    
+    </div>
+    
+    <button class="confirm-btn" (click)="valide()">
+    
+    <i class="fas fa-check-circle"></i> Confirmer
+    
+    <div class="btn-hover-effect"></div>
+    
+    </button>
+    
+    </form>
+    
+    
+    
+    </div>
+    
+    </div>
+    
+    
+    
+    <ng-template #pasDeCheque>
+    
+    <div class="no-cheque-container">
+    
+    <div class="error-icon">
+    
+    <i class="fas fa-times-circle"></i>
+    
+    </div>
+    
+    <h3>Aucun chèque trouvé</h3>
+    
+    <p>Le chèque avec ce numéro n'a pas été trouvé dans notre système.</p>
+    
+    <button class="retry-btn">
+    
+    <i class="fas fa-redo"></i> Réessayer
+    
+    </button>
+    
+    </div>
+    
+    </ng-template>
+    
+    
+    

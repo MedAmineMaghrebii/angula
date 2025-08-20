@@ -1,0 +1,220 @@
+/* Style général */
+form {
+    max-width: 900px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  
+  /* Titres et labels */
+  legend {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #2c3e50;
+    padding: 0 1rem;
+    margin-bottom: 1.5rem;
+    border-left: 5px solid #3498db;
+  }
+  
+  label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: #34495e;
+    font-size: 0.95rem;
+  }
+  
+  /* Conteneurs */
+  .row {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .form-group {
+    flex: 1;
+    position: relative;
+    margin-bottom: 1rem;
+  }
+  .error {
+    color: red;
+  } 
+  /* Champs de formulaire */
+  input, select {
+    width: 325px ;
+    padding: 0.8rem 1rem 0.8rem 2.5rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    background-color: #f9f9f9;
+  }
+  
+  input:focus, select:focus {
+    outline: none;
+    border-color: #3498db;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+    background-color: #fff;
+  }
+  
+  /* Icônes */
+  .form-group::before {
+    font-family: 'Font Awesome 5 Free';
+    font-weight: 900;
+    position: absolute;
+    left: 1rem;
+    top: 2.3rem;
+    color: #7f8c8d;
+    font-size: 0.9rem;
+  }
+  
+  .form-group:nth-child(1)::before { content: "\f007"; } /* Nom */
+  .form-group:nth-child(2)::before { content: "\f2bb"; } /* Prénom */
+  .form-group:nth-child(3)::before { content: "\f073"; } /* Date */
+  .form-group:nth-child(4)::before { content: "\f0ac"; } /* Nationalité */
+  .form-group:nth-child(5)::before { content: "\f095"; } /* Téléphone */
+  .form-group:nth-child(6)::before { content: "\f183"; } /* Sexe */
+  .form-group:nth-child(7)::before { content: "\f155"; } /* Salaire */
+  .form-group:nth-child(8)::before { content: "\f0e0"; } /* Email */
+  .form-group:nth-child(9)::before { content: "\f023"; } /* Mot de passe */
+  .form-group:nth-child(10)::before { content: "\f2c3"; } /* Type identité */
+  
+  /* Compte bancaire */
+  fieldset {
+    border: 1px solid #ecf0f1;
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-top: 2rem;
+    background: #f8fafc;
+    transition: all 0.3s ease;
+  }
+  
+  fieldset:hover {
+    border-color: #3498db;
+  }
+  
+  /* Bouton */
+  button {
+    display: block;
+    width: 100%;
+    padding: 1rem;
+    background: linear-gradient(135deg, #3498db, #2c3e50);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 2rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  
+  button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+  }
+  
+
+  
+  input:invalid + div small,
+  select:invalid + div small {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  /* Checkbox */
+  .checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  
+  .checkbox-group label {
+    margin-bottom: 0;
+    order: 2;
+  }
+  
+  .checkbox-group input {
+    width: auto;
+    order: 1;
+    padding: 0;
+    transform: scale(1.3);
+  }
+  
+  /* Animation */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  .form-group {
+    animation: fadeIn 0.5s ease forwards;
+  }
+  .container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #f0f4f8;
+  }
+  
+  .card {
+    background-color: white;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    text-align: center;
+    animation: fadeIn 1s ease;
+  }
+  
+  h2 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+  }
+  
+  .info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 10px 0;
+    font-size: 18px;
+  }
+  
+  .icon {
+    color: #3498db;
+    margin-right: 10px;
+  }
+  
+  .note {
+    font-size: 14px;
+    color: #888;
+    margin-top: 20px;
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  .form-group:nth-child(1) { animation-delay: 0.1s; }
+  .form-group:nth-child(2) { animation-delay: 0.2s; }
+  .form-group:nth-child(3) { animation-delay: 0.3s; }
+  .form-group:nth-child(4) { animation-delay: 0.4s; }
+  /* ... et ainsi de suite pour chaque groupe */
+  
+  /* Responsive */
+  @media (max-width: 768px) {
+    .row {
+      flex-direction: column;
+      gap: 0; 
+    }
+    
+    form {
+      padding: 1rem;
+    }
+  }

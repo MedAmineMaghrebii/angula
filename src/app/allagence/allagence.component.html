@@ -1,0 +1,42 @@
+<div class="agence-container">
+  <div class="header-section">
+    <h2 class="agence-title">
+      <i class="fas fa-building icon-title"></i> Liste des agences
+    </h2>
+    <button class="add-button" routerLink="/ajouteagence">
+      <i class="fas fa-plus"></i> Ajouter une agence
+    </button>
+  </div>
+
+  <div class="table-responsive">
+    <table class="agence-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th><i class="fas fa-signature"></i> Nom</th>
+          <th><i class="fas fa-map-marker-alt"></i> Adresse</th>
+          <th><i class="fas fa-phone"></i> Téléphone</th>
+          <th><i class="fas fa-envelope"></i> Email</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+  <tr *ngFor="let agence of agences | paginate: { itemsPerPage: 5, currentPage: p }; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ agence.nom }}</td>
+          <td>{{ agence.adresse }}</td>
+          <td>{{ agence.telephone }}</td>
+          <td>{{ agence.email }}</td>
+          <td class="actions">
+            <button class="edit-btn" (click)="modifie(agence)" title="Modifier">
+              <i class="fas fa-edit"></i>
+            </button>
+          
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <pagination-controls (pageChange)="p = $event"></pagination-controls>
+
+  </div>
+</div>

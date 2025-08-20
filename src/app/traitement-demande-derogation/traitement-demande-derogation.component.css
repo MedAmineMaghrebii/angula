@@ -1,0 +1,385 @@
+/* Style global */
+.cheque-book-creation {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  width: 900px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  position: relative;
+  top: -100px;
+}
+
+/* En-tête */
+.creation-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+/* Section Détails de la Demande */
+.demande-details {
+  margin: 2rem 0;
+  padding: 1.5rem;
+  background: #f8f9fa;
+  border-radius: 12px;
+  border-left: 4px solid #ffc107;
+}
+
+.demande-details h3 {
+  display: flex;
+  align-items: center;
+  color: #2c3e50;
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+}
+
+.demande-details h3 i {
+  margin-right: 0.8rem;
+  color: #ffc107;
+}
+
+.demande-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.demande-item:last-child {
+  border-bottom: none;
+}
+
+.item-label {
+  font-size: 0.9rem;
+  color: #6c757d;
+  font-weight: 500;
+}
+
+.item-value {
+  font-size: 0.95rem;
+  color: #343a40;
+  font-weight: 600;
+  text-align: right;
+  max-width: 60%;
+  word-break: break-word;
+}
+
+/* Animation pour les sections */
+.eligibility-section, .demande-details {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive pour les sections */
+@media (max-width: 768px) {
+  .demande-item {
+    flex-direction: column;
+  }
+  
+  .item-label, .item-value {
+    width: 100%;
+    text-align: left;
+  }
+  
+  .item-value {
+    margin-top: 0.3rem;
+    max-width: 100%;
+  }
+}
+.creation-header h2 {
+  color: #2c3e50;
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.subtitle {
+  color: #7f8c8d;
+  font-size: 1rem;
+  margin-top: 0;
+}
+
+.header-icon {
+  font-size: 2.5rem;
+  color: #3498db;
+  margin-bottom: 1rem;
+}
+
+/* Formulaire */
+.creation-form {
+  background: white;
+  padding: 2rem;
+  border-radius: 16px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+/* Styles pour les inputs */
+.input-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.input-container {
+  display: flex;
+  align-items: center;
+  border: 2px solid #e9ecef;
+  border-radius: 8px;
+  background: #f8f9fa;
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+.input-container:hover {
+  border-color: #adb5bd;
+}
+
+.form-field.invalid .input-container {
+  border-color: #dc3545;
+  background-color: #fff5f5;
+}
+
+input {
+  flex: 1;
+  padding: 0.8rem 1rem;
+  border: none;
+  background: transparent;
+  font-size: 1rem;
+  outline: none;
+  min-width: 0;
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type=number] {
+  -moz-appearance: textfield;
+}
+
+.input-suffix {
+  padding: 0 1rem;
+  color: #6c757d;
+  font-size: 0.9rem;
+  background: #e9ecef;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+/* Style pour les labels */
+.form-field label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #495057;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.form-field label i {
+  margin-right: 0.5rem;
+  color: #3498db;
+  font-size: 0.9rem;
+}
+
+/* Style pour les messages d'erreur */
+.error-messages {
+  margin-top: 0.5rem;
+}
+
+.error-message {
+  color: #dc3545;
+  font-size: 0.8rem;
+  margin-top: 0.3rem;
+  display: flex;
+  align-items: center;
+}
+
+.error-message i {
+  margin-right: 0.5rem;
+  font-size: 0.8rem;
+}
+
+/* Champs de formulaire */
+.form-field {
+  margin-bottom: 1.5rem;
+}
+
+.form-field label {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.5rem;
+  color: #495057;
+  font-weight: 500;
+}
+
+.form-field label i {
+  margin-right: 0.5rem;
+  color: #3498db;
+  font-size: 0.9rem;
+}
+
+.input-container {
+  position: relative;
+}
+
+input {
+  width: 100%;
+  padding: 0.8rem 1rem 0.8rem 2.5rem;
+  border: 2px solid #e9ecef;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.input-icon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #6c757d;
+}
+
+/* Messages d'erreur */
+.error-messages {
+  margin-top: 0.5rem;
+}
+
+.error-message {
+  color: #dc3545;
+  font-size: 0.8rem;
+  margin-top: 0.3rem;
+  display: flex;
+  align-items: center;
+}
+
+.error-message i {
+  margin-right: 0.5rem;
+  font-size: 0.8rem;
+}
+
+/* Section critères d'éligibilité */
+.eligibility-section {
+  margin: 2rem 0;
+  padding: 1.5rem;
+  background: #f8f9fa;
+  border-radius: 12px;
+  border-left: 4px solid #3498db;
+}
+
+.eligibility-section h3 {
+  display: flex;
+  align-items: center;
+  color: #2c3e50;
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+.eligibility-section h3 i {
+  margin-right: 0.8rem;
+  color: #3498db;
+}
+
+.criteria-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.criterion-item {
+  background: white;
+  padding: 0.8rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.criterion-name {
+  font-size: 0.8rem;
+  color: #6c757d;
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+.criterion-value {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #343a40;
+}
+
+/* Boutons d'action */
+.action-buttons {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.validate-btn, .reject-btn {
+  flex: 1;
+  padding: 1rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.validate-btn {
+  background: #28a745;
+  color: white;
+}
+
+.validate-btn i {
+  margin-right: 0.5rem;
+}
+
+.validate-btn:hover:not(:disabled) {
+  background: #218838;
+  transform: translateY(-2px);
+  box-shadow: 0 3px 10px rgba(40, 167, 69, 0.3);
+}
+
+.reject-btn {
+  background: #dc3545;
+  color: white;
+}
+
+.reject-btn i {
+  margin-right: 0.5rem;
+}
+
+.reject-btn:hover {
+  background: #c82333;
+  transform: translateY(-2px);
+  box-shadow: 0 3px 10px rgba(220, 53, 69, 0.3);
+}
+
+.validate-btn:disabled {
+  background: #e9ecef;
+  color: #6c757d;
+  cursor: not-allowed;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .creation-form {
+    padding: 1.5rem;
+  }
+  
+  .criteria-list {
+    grid-template-columns: 1fr;
+  }
+  
+  .action-buttons {
+    flex-direction: column;
+  }
+}

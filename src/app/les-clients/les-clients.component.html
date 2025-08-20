@@ -1,0 +1,81 @@
+<!-- Lien Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<div class="table-container">
+  <h2>Liste des clients</h2>
+
+  <!-- Bouton d'ajout -->
+  <div class="add-button">
+    <button class="btn-add" [routerLink]="['/ajouteClient']">
+      <i class="fas fa-user-plus"></i> Ajouter un client
+    </button>
+  </div>
+
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Nom</th>
+        <th>Prénom</th>
+        <th>Numéro identité</th>
+        <th>Email</th>
+        <th>Téléphone</th>
+        <th>Sexe</th>
+        <th>Nationalité</th>
+        <th>Actions</th>
+      </tr> 
+    </thead>
+    <tbody>
+        <tr *ngFor="let client of filteredClients | paginate: { itemsPerPage: 5, currentPage: page }">
+
+        <td>{{ client.nom }}</td>
+        <td>{{ client.prenom }}</td>
+        <td>{{ client.id.numIdentite }}</td>
+        <td>{{ client.email }}</td>
+        <td>{{ client.numTelephone }}</td>
+        <td>{{ client.sexe }}</td>
+        <td>{{ client.nationalite }}</td>
+        <td>
+          <button (click)="openModal(client)">
+            <i class="fas fa-eye"></i> Détails
+          </button>
+          <button [routerLink]="['/ModifierClient', client.id.codeClient, client.id.numIdentite]">
+            <i class="fas fa-edit"></i> Modifier
+          </button>
+        </td>
+      </tr>
+    </tbody>  
+  </table>
+      <pagination-controls (pageChange)="page = $event"></pagination-controls>
+
+</div>
+
+<!-- Modal pour les détails du client -->
+<div *ngIf="selectedClient" class="modal-overlay" (click)="closeModal()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <span class="close-button" (click)="closeModal()">&times;</span>
+
+    <h3>Détails du Client</h3>
+    <div class="client-info-grid">
+      <div class="info-group">
+        <h4>Informations Personnelles</h4>
+        <p><strong>Nom :</strong> {{ selectedClient.nom }}</p>
+        <p><strong>Prénom :</strong> {{ selectedClient.prenom }}</p>
+        <p><strong>Email :</strong> {{ selectedClient.email }}</p>
+        <p><strong>Téléphone :</strong> {{ selectedClient.numTelephone }}</p>
+        <p><strong>Sexe :</strong> {{ selectedClient.sexe }}</p>
+        <p><strong>Nationalité :</strong> {{ selectedClient.nationalite }}</p>
+        <p><strong>Date de naissance :</strong> {{ selectedClient.dateNaissance | date:'dd/MM/yyyy' }}</p>
+        <p><strong>Salaire :</strong> {{ selectedClient.salaire }} DT</p>
+      </div>
+
+      <div class="info-group">
+        <h4>Informations Bancaires</h4>
+        <p><strong>Numéro de Compte :</strong> {{ selectedClient.compteBancaire.ncp }}</p>
+        <p><strong>Solde :</strong> {{ selectedClient.compteBancaire.solde }} DT</p>
+        <p><strong>Devise :</strong> {{ selectedClient.compteBancaire.devise }}</p>
+        <p><strong>Type de Compte :</strong> {{ selectedClient.compteBancaire.chapitre }}</p>
+        <p><strong>Date d'ouverture :</strong> {{ selectedClient.compteBancaire.dateOuv | date:'dd/MM/yyyy' }}</p>
+      </div>
+    </div>
+  </div>
+</div>

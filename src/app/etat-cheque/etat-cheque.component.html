@@ -1,0 +1,57 @@
+<div class="cheque-list">
+  <div class="filter-buttons">
+  <button (click)="filtrerParEtat('TOUS')"><i class="fa-solid fa-list"></i> Tous</button>
+  <button (click)="filtrerParEtat('EMIS')"><i class="fa-solid fa-file-export"></i> Émis</button>
+  <button (click)="filtrerParEtat('NON_SORTI')"><i class="fa-solid fa-clock"></i>NON_SORTI</button>
+  <button (click)="filtrerParEtat('PAYE')"><i class="fa-solid fa-check-circle"></i> Payé</button>
+  <button (click)="filtrerParEtat('REJETE')"><i class="fa-solid fa-times-circle"></i> Rejeté</button>
+</div>
+
+  <h2>Liste des chèques</h2>
+
+  <!-- Vérifie si des chèques sont disponibles -->
+  <div *ngIf="cheques.length > 0; else noCheques">
+    <table class="cheque-table">
+      <thead>
+        <tr>
+          <th>Numéro</th>
+          <th>Montant</th>
+          <th>Date d'Émission</th>
+          <th>État</th>
+        </tr>
+      </thead>
+      <tbody>
+<tr *ngFor="let cheque of chequesFiltres | paginate: { itemsPerPage: 8, currentPage: page }">
+          <td>{{ cheque.numero }}</td>
+          <td>{{ cheque.montant | currency:'TND':true }}</td>
+          <td>{{ cheque.dateEmission | date:'dd/MM/yyyy' }}</td>
+          <td>
+            <span>
+              <i *ngIf="cheque.etat === 'NON_SORTI'" class="fa-solid fa-clock status-icon"></i>
+              <i *ngIf="cheque.etat === 'EMIS'" class="fa-solid fa-file-export status-icon"></i>
+              <i *ngIf="cheque.etat === 'PAYE'" class="fa-solid fa-check-circle status-icon"></i>
+              <i *ngIf="cheque.etat === 'REJETE'" class="fa-solid fa-times-circle status-icon"></i>
+              <i *ngIf="cheque.etat === 'ANNULE'" class="fa-solid fa-ban status-icon"></i>
+              {{ getEtatLabel(cheque.etat) }}
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+<div class="summary-bar">
+  <span><i class="fa-solid fa-list"></i> Tous: {{ getNombreTotal() }}</span> |
+  <span><i class="fa-solid fa-file-export"></i> Émis: {{ getNombreParEtat('EMIS') }}</span> |
+  <span><i class="fa-solid fa-clock"></i> Non sortis: {{ getNombreParEtat('NON_SORTI') }}</span> |
+  <span><i class="fa-solid fa-check-circle"></i> Payés: {{ getNombreParEtat('PAYE') }}</span> |
+  <span><i class="fa-solid fa-times-circle"></i> Rejetés: {{ getNombreParEtat('REJETE') }}</span> |
+</div>
+
+    <!-- Pagination -->
+    <pagination-controls (pageChange)="page = $event"></pagination-controls>
+  </div>
+
+  <!-- Message quand aucun chèque n'est trouvé -->
+  <ng-template #noCheques>
+    <p class="no-cheques-message">Aucun chèque trouvé pour ce carnet.</p>
+  </ng-template>
+</div>

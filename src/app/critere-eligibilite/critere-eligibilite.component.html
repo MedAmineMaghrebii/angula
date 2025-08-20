@@ -1,0 +1,115 @@
+<div *ngIf="critere as c" class="table-container">
+    <h2>Critères d'éligibilité :</h2>
+    <table class="criteres-table">
+      <thead>
+        <tr>
+          <th>CNP</th>
+          <th>Classement</th>
+          <th>Chèques</th>
+          <th>Gel judiciaire</th>
+          <th>Opposition</th>
+          <th>Préavis régularisés</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>{{ c.cnp }}</td>
+          <td>{{ c.classement }}</td>
+          <td>{{ c.chequesEnCirculation }}</td>
+          <td>{{ c.gelJudiciaire ? 'Oui' : 'Non' }}</td>
+          <td>{{ c.oppositionFicheClientCompte ? 'Oui' : 'Non' }}</td>
+          <td>{{ c.preavisRegularises }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+    <div class="eligibility-container">
+        <h1>Critères d'éligibilité pour l'obtention d'un carnet de chèques</h1>
+        
+        <div class="criteria-section">
+            <h2>1. CNP (Compte Non Provisionné)</h2>
+            <div class="criteria-grid">
+                <div class="criteria-card">
+                    <h3>Condition requise</h3>
+                    <p>CNP doit être à <strong>0</strong></p>
+                </div>
+                <div class="criteria-card">
+                    <h3>Vérification</h3>
+                    <p>Le système contrôle si le client a déjà émis des chèques sans provision</p>
+                </div>
+                <div class="criteria-card">
+                    <h3>Signification</h3>
+                    <ul>
+                        <li>CNP = 0 → Aucun incident de paiement</li>
+                        <li>CNP > 0 → Historique de chèques rejetés</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="criteria-section">
+            <h2>2. Classement Client</h2>
+            <table class="classification-table">
+                <thead>
+                    <tr>
+                        <th>Classement</th>
+                        <th>Profil Client</th>
+                        <th>Caractéristiques</th>
+                        <th>CNP</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>0</strong></td>
+                        <td>Client Sain</td>
+                        <td>Situation financière stable, excellente gestion bancaire</td>
+                        <td>0</td>
+                    </tr>
+                    <tr>
+                        <td><strong>1</strong></td>
+                        <td>Client Moyennement Risqué</td>
+                        <td>Quelques incidents mineurs, régularisation rapide</td>
+                        <td>>0</td>
+                    </tr>
+                    <tr>
+                        <td><strong>2</strong></td>
+                        <td>Client à Risque</td>
+                        <td>Historique problématique, découverts fréquents</td>
+                        <td>Élevé</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="criteria-section">
+            <h2>3. Autres Critères</h2>
+            <div class="criteria-grid">
+                <div class="criteria-card">
+                    <h3>Chèques en Circulation</h3>
+                    <ul>
+                        <li><strong>Seuil maximum :</strong> 15 chèques</li>
+                        <li>Vérification du nombre de chèques émis non compensés</li>
+                        <li>Objectif : Limiter l'exposition au risque</li>
+                    </ul>
+                </div>
+                <div class="criteria-card">
+                    <h3>Opposition Fiche Client/Compte</h3>
+                    <ul>
+                        <li><strong>Condition :</strong> Doit être à "False"</li>
+                        <li>Aucun blocage administratif</li>
+                        <li>Pas de restriction imposée</li>
+                    </ul>
+                </div>
+                <div class="criteria-card">
+                    <h3>Gel Judiciaire</h3>
+                    <ul>
+                        <li><strong>Condition :</strong> Doit être à "False"</li>
+                        <li>Aucune saisie ou blocage</li>
+                        <li>Compte libre de procédure légale</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+  
+    </div>  

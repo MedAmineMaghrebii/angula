@@ -1,0 +1,5 @@
+<app-loader [isLoading]="isLoading"></app-loader>
+<app-sidebar *ngIf="showSidebar"></app-sidebar>
+<app-side-bar-agence *ngIf="showSidebarAgence"></app-side-bar-agence>
+<app-sidebaradmin  *ngIf="showSidebarAdmin"></app-sidebaradmin>
+<router-outlet></router-outlet>

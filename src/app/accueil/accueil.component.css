@@ -1,0 +1,146 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  
+.forgot-password {
+  text-align: center;
+  margin-top:   25px;
+}
+
+.forgot-password a {
+  color: #3498db;
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.3s;
+}
+
+.forgot-password a:hover {
+  text-decoration: underline;
+  color: #2980b9;
+}
+
+/* Prevent default link behavior */
+.forgot-password a[href="#"] {
+  cursor: pointer;
+}
+  .container {
+    display: flex;
+    width: 800px;
+    height: 500px;
+    position: relative;
+    top: 150px;
+    left: 400px;
+    background-color: white;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    border-radius: 15px;
+    overflow: hidden;
+    transition: all 0.3s ease-in-out;
+  }
+  
+  .image-section {
+    flex: 1;
+  }
+  
+  .image-section img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  .form-section {
+    flex: 1;
+    padding: 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background-color: #f9f9f9;
+  }
+  
+  .form-section h2 {
+    margin-bottom: 10px;
+    color: #2c3e50;
+  }
+  
+  .form-section p {
+    margin-bottom: 20px;
+    color: #555;
+    font-size: 14px;
+  }
+  
+  .form-section label {
+    margin-top: 10px;
+    font-weight: 600;
+    color: #333;
+    font-size: 14px;
+  }
+  
+  .form-section input {
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background-color: #fff;
+    transition: border 0.2s ease;
+    width: 100%; /* <-- Ajouté */
+    box-sizing: border-box; /* <-- Pour éviter le débordement */
+  }
+  
+  
+  .form-section input:focus {
+    border-color: #4285f4;
+    outline: none;
+  }
+  
+  .form-section button {
+    margin-top: 20px;
+    padding: 12px;
+    position: relative;
+    border: none;
+    background-color: #080d15;
+    color: white;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  .erreur {
+  color: red;
+  margin-top: 5px;
+  font-size: 0.9em;
+}
+
+  .form-section button:hover {
+    background-color: #3071e7;
+  }
+  
+  /* Responsive (optionnel) */
+  @media (max-width: 768px) {
+    .container {
+      flex-direction: column;
+      width: 90%;
+      height: auto;
+    }
+  
+    .image-section {
+      height: 200px;
+    }
+  
+    .form-section {
+      padding: 30px;
+    }
+  }.error {
+    color: red;
+    font-size: 12px;
+    margin-bottom: 10px;
+  }

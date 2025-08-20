@@ -1,0 +1,32 @@
+<h2 class="title">Liste des paramètres d'éligibilité</h2>
+
+<div class="table-container">
+  <table class="styled-table">
+    <thead>
+      <tr>
+        <th><i class="fa fa-file-alt"></i> Chèques en circulation</th>
+        <th><i class="fa fa-layer-group"></i> Classement</th>
+        <th><i class="fa fa-check-circle"></i> CNP</th>
+        <th><i class="fa fa-gavel"></i> Gel judiciaire</th>
+        <th><i class="fa fa-ban"></i> Opposition fiche client/compte</th>
+        <th><i class="fa"></i> Préavis régularisés</th>
+        <th><i class="fa fa-cogs"></i> Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of parametres" class="fade-in">
+        <td>{{ p.chequesEnCirculation }}</td>
+        <td>{{ p.classement }}</td>
+        <td>{{ p.cnp }}</td>
+        <td>{{ p.gelJudiciaire }}</td>
+        <td>{{ p.oppositionFicheClientCompte }}</td>
+        <td>{{ p.preavisRegularises }}</td>
+        <td>
+          <a [routerLink]="['/modifierParametersCritere'    ]" class="edit-icon" title="Modifier">
+            <i class="fa fa-edit"></i>
+          </a>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

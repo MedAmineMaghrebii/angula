@@ -1,0 +1,92 @@
+<div class="eligibility-container">
+  <h2 class="form-title"><i class="fas fa-sliders-h"></i> Modifier les paramètres d'éligibilité</h2>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="eligibility-form">
+    <!-- Chèques en circulation -->
+    <div class="form-group">
+      <label class="form-label"><i class="fas fa-exchange-alt icon"></i> Chèques en circulation :</label>
+      <div class="input-container">
+        <i class="fas fa-money-check-alt input-icon"></i>
+        <input type="number" formControlName="chequesEnCirculation" class="form-input" min="0">
+      </div>
+      <div *ngIf="form.get('chequesEnCirculation')?.invalid && form.get('chequesEnCirculation')?.touched" class="error-message">
+        <i class="fas fa-exclamation-circle"></i> Ce champ est requis et doit être supérieur ou égal à 0.
+      </div>
+    </div>
+
+    <!-- Classement -->
+    <div class="form-group">
+      <label class="form-label">Classement :</label>
+      <div class="select-container">
+        <i class="fas fa-sort-numeric-up input-icon"></i>
+        <select formControlName="classement" class="form-select">
+          <option value="" disabled>Sélectionnez un classement</option>
+          <option value="0">0 - Client Sain</option>
+          <option value="1">1 - Client Moyennement Risqué</option>
+          <option value="2">2 - Client à Risque</option>
+        </select>
+        <i class="fas fa-chevron-down select-arrow"></i>
+      </div>
+      <div *ngIf="form.get('classement')?.invalid && form.get('classement')?.touched" class="error-message">
+        <i class="fas fa-exclamation-circle"></i> Veuillez sélectionner un classement.
+      </div>
+    </div>
+
+    <!-- CNP -->
+    <div class="form-group">
+      <label class="form-label"><i class="fas fa-money-check icon"></i> CNP :</label>
+      <div class="input-container">
+        <i class="fas fa-credit-card input-icon"></i>
+        <input type="number" formControlName="cnp" class="form-input" min="0">
+      </div>
+      <div *ngIf="form.get('cnp')?.invalid && form.get('cnp')?.touched" class="error-message">
+        <i class="fas fa-exclamation-circle"></i> Ce champ est requis et doit être supérieur ou égal à 0.
+      </div>
+    </div>
+
+    <!-- Cases à cocher -->
+    <div class="checkbox-group">
+      <div class="checkbox-item">
+        <label class="checkbox-label">
+          <input type="checkbox" formControlName="gelJudiciaire" class="checkbox-input">
+          <span class="checkbox-custom"></span>
+          <i class="fas fa-gavel icon"></i> Gel judiciaire
+        </label>
+        <div *ngIf="form.get('gelJudiciaire')?.invalid && form.get('gelJudiciaire')?.touched" class="error-message">
+          <i class="fas fa-exclamation-circle"></i> Cette case doit être cochée.
+        </div>
+      </div>
+
+      <div class="checkbox-item">
+        <label class="checkbox-label">
+          <input type="checkbox" formControlName="oppositionFicheClientCompte" class="checkbox-input">
+          <span class="checkbox-custom"></span>
+          <i class="fas fa-ban icon"></i> Opposition fiche client/compte
+        </label>
+        <div *ngIf="form.get('oppositionFicheClientCompte')?.invalid && form.get('oppositionFicheClientCompte')?.touched" class="error-message">
+          <i class="fas fa-exclamation-circle"></i> Cette case doit être cochée.
+        </div>
+      </div>
+    </div>
+
+    <!-- Préavis régularisés -->
+    <div class="form-group">
+      <label class="form-label"><i class="fas fa-clipboard-check icon"></i> Préavis régularisés :</label>
+      <div class="input-container">
+        <i class="fas fa-calendar-check input-icon"></i>
+        <input type="number" formControlName="preavisRegularises" class="form-input" min="0">
+      </div>
+      <div *ngIf="form.get('preavisRegularises')?.invalid && form.get('preavisRegularises')?.touched" class="error-message">
+        <i class="fas fa-exclamation-circle"></i> Ce champ est requis et doit être supérieur ou égal à 0.
+      </div>
+    </div>
+
+    <!-- Boutons -->
+    <div class="form-actions">
+      <button type="submit" class="submit-btn">
+        <i class="fas fa-save"></i> Mettre à jour
+      </button>
+      
+    </div>
+  </form>
+</div>

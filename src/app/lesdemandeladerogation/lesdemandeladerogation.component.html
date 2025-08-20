@@ -1,0 +1,28 @@
+<div class="container mt-4">
+  <h2 class="mb-3">Liste des demandes de dérogation</h2>
+
+  <!-- Message si aucune demande -->
+  <div *ngIf="theDemandes.length === 0" class="alert alert-info">
+    Aucune demande de dérogation trouvée pour ce client.
+  </div>
+
+  <!-- Tableau des demandes -->
+  <table *ngIf="theDemandes.length " class="table table-bordered table-striped">
+    <thead class="table-dark">
+      <tr>
+        <th>ID</th>
+        <th>Raison</th>
+        <th>Statut</th>
+        <th>Date de création</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let demande of theDemandes">
+        <td>{{ demande.idDerogation }}</td>
+        <td>{{ demande.raison }}</td>
+        <td>{{ demande.statutDerogation }}</td>
+        <td>{{ demande.datecreation | date: 'dd/MM/yyyy' }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,79 @@
+.title {
+  text-align: center;
+  font-size: 24px;
+  margin: 20px 0;
+  color: #2c3e50;
+  animation: fadeSlideIn 1s ease forwards;
+}
+.edit-icon {
+  color: #2980b9;
+  font-size: 18px;
+  transition: transform 0.3s, color 0.3s;
+  text-decoration: none;
+}
+
+.edit-icon:hover {
+  color: #1abc9c;
+  transform: scale(1.2);
+}
+
+.table-container {
+  padding: 1rem;
+  overflow-x: auto;
+  position: relative;
+  left:125px;
+}
+
+.styled-table {
+  border-collapse: collapse;
+  width: 1288px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+}
+
+.styled-table thead tr {
+  background-color: #3498db;
+  color: #fff;
+  text-align: left;
+}
+
+.styled-table th, .styled-table td {
+  padding: 12px 15px;
+  border: 1px solid #ddd;
+}
+
+.styled-table tbody tr {
+  background-color: #f9f9f9;
+  transition: background-color 0.3s ease;
+}
+
+.styled-table tbody tr:hover {
+  background-color: #eaf2f8;
+}
+
+.fade-in {
+  opacity: 0;
+  animation: fadeInRow 1s forwards;
+}
+
+@keyframes fadeInRow {
+  from {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
